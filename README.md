@@ -1,47 +1,33 @@
-# GastronomIA — Frontend
+# GastronomIA · Aplicación para restaurantes
 
-SaaS multi-tenant de **control de rentabilidad con IA para restaurantes PyME** (tesis UPC, caso de estudio: Motif Restobar Karaoke). PWA construida con **Nuxt 4** que opera como demo funcional completa: todas las pantallas del prototipo están implementadas sobre una **fake API** en el BFF de Nitro con el mismo contrato que expondrá el backend real (NestJS).
+GastronomIA reúne el salón, la cocina y la caja en una aplicación web. El equipo registra pedidos y cobros. Los responsables del restaurante pueden consultar el costo de los platos, el inventario, los márgenes y el pronóstico de demanda.
 
-> Contexto completo de decisiones en [`frontend_context.md`](./frontend_context.md) (§11 y §11b describen el estado actual).
+La interfaz usa Nuxt 4 y Vue 3. El navegador llama a `/api/**`. Los handlers de Nitro en `server/api/**` mantienen la sesión y consultan la API NestJS. Algunas pantallas conservan datos de demostración en memoria.
 
-## Stack
+## Desarrollo local
 
-Nuxt 4 · Nuxt UI v4 (Tailwind v4) · TypeScript estricto · Pinia + @pinia/colada · nuxt-auth-utils (sesión en cookie sellada) · @vite-pwa/nuxt · Zod v4
+1. Arranca la API y sus servicios con la [guía del backend](https://github.com/Eduvent/gastronomia-backend#desarrollo-local).
+2. Desde este repositorio instala las dependencias y crea tu configuración local.
 
-## Setup
+   ```bash
+   npm ci
+   cp .env.example .env
+   ```
 
-```bash
-npm install
-cp .env.example .env   # genera un NUXT_SESSION_PASSWORD propio (32+ chars)
-npm run dev            # http://localhost:3000
-```
+3. En `.env`, configura `NUXT_API_BASE` con la dirección de NestJS. Docker Compose publica la API en `http://localhost:3001`. Usa un valor aleatorio de al menos 32 caracteres para `NUXT_SESSION_PASSWORD`. Configura `NUXT_DEMO_PASSWORD` si utilizas las herramientas de demostración.
+4. Ejecuta `npm run dev` y abre <http://localhost:3000>.
 
-**Credenciales demo** (`NUXT_DEMO_PASSWORD=<redacted>`; configure the real value only in the provider or local `.env`):
+## Comandos
 
-| Email | Rol |
-|---|---|
-| `maria@motif.pe` | owner (todo) |
-| `carlos@motif.pe` | manager (settings solo lectura) |
-| `staff@motif.pe` | staff |
+| Comando | Uso |
+| --- | --- |
+| `npm run build` | Compilar la aplicación para producción |
+| `npm run preview` | Servir la compilación local |
+| `npx nuxt typecheck` | Revisar los tipos de TypeScript |
+| `npm run test:e2e` | Ejecutar las pruebas de Playwright |
+| `npm run test:visual` | Capturar las pantallas con la aplicación en marcha |
 
-## Scripts
-
-| Comando | Qué hace |
-|---|---|
-| `npm run dev` | Dev server con HMR |
-| `npm run build` | Build de producción (Nitro) |
-| `npm run preview` | Sirve el build localmente |
-| `npx nuxt typecheck` | TypeScript estricto (cero `any`) |
-| `npm run test:visual` | **Tests visuales**: recorre todas las rutas con sesión demo (iPhone + desktop) y guarda capturas en `tests/visual/shots/` (requiere dev server corriendo y Chromium de Playwright en caché) |
-
-## Arquitectura de la demo (fake API)
-
-- **El cliente nunca llama a un backend externo**: consume `server/api/**` (BFF de Nitro) vía composables de `@pinia/colada` (`app/composables/use-*.ts`).
-- Los datos viven en un **mock DB en memoria** (`server/utils/mock-db.ts`) con seeds realistas. Los flujos mutan estado de verdad: abrir mesa → comanda → cobrar genera el comprobante y libera la mesa.
-- **SSE real**: chat analítico (`/api/nl-query/stream`) e importación con progreso (`/api/ingestions/:id/events`).
-- **Swap a backend real**: los handlers de Nitro se reemplazan por proxies hacia NestJS manteniendo `ApiResponse<T>` y las rutas — el cliente no cambia.
-
-El prototipo de referencia (React, 46 pantallas) **no se versiona** (`gastronomia-v2/` está en `.gitignore`): ya fue implementado al 100 % y los assets necesarios (fuentes, logos) se copiaron a `app/assets/` y `public/`.
+El [catálogo de vistas](CATALOGO-VISTAS.md) describe las pantallas. La [guía del frontend](frontend_context.md) recoge los contratos de integración y las decisiones de diseño. El [servicio de IA](https://github.com/Eduvent/gastronomia-core-ai) atiende las peticiones de pronóstico y chat que le envía el backend.
 
 ## Deploy
 

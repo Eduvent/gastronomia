@@ -1,4 +1,4 @@
-/** Formato de moneda local: S/ 1,234.50 (TP1 es solo PEN). */
+/** Formato de moneda local: S/ 1,234.50 (soles peruanos). */
 export function formatPEN(value: number): string {
   return `S/ ${value.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }

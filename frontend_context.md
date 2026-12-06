@@ -1,14 +1,14 @@
 # frontend_context.md — Contexto de desarrollo del Frontend GastronomIA
 
-> **Propósito:** este archivo unifica todas las decisiones documentadas del proyecto relevantes para desarrollar el frontend. Va junto a los archivos del prototipo (`*.jsx`, `*.css`, `*.html`) estan en la carpeta gastronomia-v2para que al iniciar el proyecto Nuxt se tenga el contexto completo: este MD = las decisiones; los JSX = la referencia visual/funcional.
+La aplicación permite gestionar el servicio de un restaurante y consultar su rentabilidad. Esta guía recoge sus decisiones de interfaz y el historial de integración con la API.
 
 ## 1. Qué es el producto
 
-**GastronomIA** — SaaS multi-tenant de control de rentabilidad con IA para restaurantes PyME de Lima. Caso de estudio: **Motif Restobar Karaoke** (San Juan de Lurigancho). Tesis UPC Ingeniería de Software, TP1 (2026-1) + TP2 (2026-2).
+**GastronomIA** ayuda a los equipos de restaurantes a coordinar pedidos, controlar costos y planificar compras. Cada restaurante tiene su propio espacio de trabajo.
 
 **3 pilares funcionales:**
-1. **Forecasting de demanda** (Chronos-2 primary, Prophet fallback) — el frontend grafica predicciones con bandas P10/P90.
-2. **Chat analítico Text-to-SQL** (Claude + RAG) — el frontend consume streaming SSE.
+1. **Forecasting de demanda** — el frontend grafica predicciones con bandas P10/P90.
+2. **Chat analítico Text-to-SQL** — el frontend consume streaming SSE.
 3. **Gestión BOM y costeo dinámico por plato** — CRUD de recetas, ingredientes, márgenes.
 
 **Usuarios (personas):**
@@ -25,9 +25,9 @@
 
 | Capa | Tecnología | Notas |
 |---|---|---|
-| Framework | **Nuxt 3.16+** SSR híbrido | Landing SSR; `/app/**` como SPA island; Nitro como BFF |
+| Framework | **Nuxt 4** SSR híbrido | Landing SSR; `/app/**` como SPA island; Nitro como BFF |
 | Base | Vue 3.5+ Composition API | `<script setup>` siempre |
-| Tipado | TypeScript **estricto** | **PROHIBIDO `any`** (evidencia ABET SO7) |
+| Tipado | TypeScript **estricto** | **PROHIBIDO `any`** |
 | Estilos | Tailwind CSS v4 + **Nuxt UI** | Dashboard template oficial; theme con variables CSS |
 | Gráficos | **vue-echarts** (Apache ECharts) | Forecast con bandas P10/P90, heatmaps, drill-down |
 | Tablas | TanStack Table v8 (Vue) | Headless |
@@ -148,11 +148,11 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 | E11 | Migración desde ERPs Legacy | S1 | SHOULD | Upload CSV + progreso |
 | E12 | Plataforma, DevOps | S0 | MUST | Skeleton, CI |
 
-**Fuera de alcance TP1 (NO construir):** CRM, reservas de mesas, turnos de personal, PWA offline, multi-sucursal, delivery, app nativa, facturación SUNAT, multi-moneda.
+**Funciones fuera del alcance inicial:** CRM, reservas de mesas, turnos de personal, PWA offline, multi-sucursal, delivery, app nativa, facturación SUNAT, multi-moneda.
 
 ---
 
-## 9. Requisitos UX y métricas de éxito (la tesis se mide con esto)
+## 9. Requisitos UX y métricas de éxito
 
 | Requisito | Valor |
 |---|---|
@@ -161,8 +161,8 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 | Bundle | **< 100 KB gzip** (vigilar imports de ECharts: usar tree-shaking) |
 | Accesibilidad | **WCAG 2.1 AA** (verificar con axe devtools) |
 | Responsive | **Mobile-first** — el restaurante opera con smartphones y WiFi inestable |
-| Offline | Solo *awareness* (banner "sin conexión"); PWA queda para TP2 |
-| Idioma | **Solo español peruano (es-PE)** en TP1; estructura i18n preparada para TP2 |
+| Offline | Banner de conexión. La operación sin conexión está pendiente. |
+| Idioma | Español peruano (`es-PE`). |
 
 ---
 
@@ -176,7 +176,7 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 
 ---
 
-## 11. Estado actual (2026-06-10) y decisiones de implementación
+## 11. Historial de implementación (2026-06-10) y decisiones de implementación
 
 **Skeleton Sprint 0 COMPLETADO (2026-06-10).** Lo construido:
 
@@ -184,7 +184,7 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 - **Shell** (`app/layouts/app.vue`): bottom-nav móvil con safe-areas iOS (`components/nav/MobileTabBar.vue`) + sidebar desktop ≥1024px (`components/nav/DesktopSidebar.vue`); destinos en `composables/use-app-nav.ts`.
 - **Pantallas:** landing SSR (`/`), login + forgot (portados del prototipo), Home completo (`/app` — KPIs, alertas IA, atajos, tip), menú "Más" (`/app/menu`), catch-all "en construcción" (`/app/[...slug]`) con mapa de épicas.
 - **Auth scaffold:** `nuxt-auth-utils` (cookie sellada, sesión server-side) + middleware global que protege `/app/**` + endpoints mock `server/api/auth/{login,logout}.post.ts` con usuarios demo Motif (password en `NUXT_DEMO_PASSWORD`, `.env`). Se reemplaza por Better-Auth/NestJS en Sprint 1 manteniendo el contrato.
-- **PWA:** `@vite-pwa/nuxt` con manifest GastronomIA (íconos generados desde `logo-symbol.svg`, theme crema, es-PE, standalone). SW desactivado en dev (`devOptions.enabled: false`); offline real queda para TP2.
+- **PWA:** `@vite-pwa/nuxt` con manifest GastronomIA (íconos generados desde `logo-symbol.svg`, theme crema, es-PE, standalone). SW desactivado en dev (`devOptions.enabled: false`). La operación sin conexión está pendiente.
 - **Schemas compartidos:** `shared/schemas/auth.ts` (Zod) + `shared/types/api.ts` (`ApiResponse<T>`) — semilla de lo que migrará a `packages/shared` en el monorepo.
 
 **Desviaciones registradas respecto a §2** (decididas al implementar):
@@ -195,8 +195,6 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 | Package manager | (bun.lock huérfano) | **npm** (Node 22) | bun no está instalado en la máquina de desarrollo |
 | Formularios | VeeValidate + Zod | **UForm de Nuxt UI + Zod** | UForm valida con los mismos schemas Zod; una dependencia menos. Reevaluar si un wizard complejo (E02) lo exige |
 | vue-echarts / TanStack Table | en stack base | **aún no instalados** | Se agregan en E07/E08 y E02 respectivamente, para cuidar el budget de bundle (<100 KB) |
-
-- OE1 (SRS) y OE2 (arquitectura C4 + ADRs + 46 pantallas) ya tienen actas firmadas. OE3 (software desplegado) tiene demo esperada la semana 12 (2026-06-23).
 
 ## 11b. TODAS las pantallas portadas con fake API (2026-06-11)
 
@@ -211,7 +209,7 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 
 **Pantallas (~42 rutas):** onboarding completo (/bienvenida + 5 pasos + done, registro mock), POS completo (mapa de mesas con estados, detalle de mesa con comanda, catálogo, abrir mesa, descuento, ajustar precio, cobrar con QR mock que emite comprobante real, dividir cuenta por persona/items), Recetas (lista, detalle con BOM, wizard 3 pasos con margen en vivo), Stock (hub, movimiento rápido, historial, lista de compras que registra compras), Comprobantes (lista + ticket), Chat SSE, Notificaciones, Perfil, Ayuda, Datos (import con progreso SSE, export CSV real, magic upload), Settings (hub + 6 secciones con gating por rol).
 
-**Tests visuales:** `npm run test:visual` (`scripts/visual-shots.mjs`) recorre todas las rutas con sesión demo en viewport iPhone + desktop y guarda capturas en `tests/visual/shots/` — esa carpeta es la "suite" de regresión visual del TP1. Typecheck estricto y build de producción pasan.
+**Tests visuales:** `npm run test:visual` (`scripts/visual-shots.mjs`) recorre todas las rutas con sesión demo en viewport iPhone + desktop y guarda capturas en `tests/visual/shots/` — esa carpeta es el directorio de capturas para la revisión visual.
 
 **Adaptación registrada:** `Invoices.jsx` del prototipo es historial de facturas de PROVEEDOR; se adaptó a comprobantes de VENTA emitidos (los genera el cobro del POS), que es lo que el dominio §7 modela. Las compras a proveedor viven en Magic Upload + movimientos de inventario.
 

@@ -212,14 +212,8 @@ export async function forecastShoppingSuggestions(
  * (owner/manager only — the backend returns 403 for staff) and maps it to the
  * frontend `ForecastInsightsView`.
  *
- * Deliberately drops the raw backtest fields (`modelSmape`, `baselineSmape`,
- * `modelSmapeNoContext`, `contextImprovementPct`) before they reach the
- * client: those are academic backtest internals, not something a restaurant
- * owner should see, and `contextImprovementPct` can be negative on the demo
- * dataset (see engram HU-08-07 fase 2 notes) which would read as "the AI made
- * things worse" — misleading for a metric that isn't the point of the panel.
- * Only `improvementPct` (model vs. naive baseline) survives, as the single
- * credibility signal worth narrating.
+ * The dashboard shows improvement against the seasonal baseline. The raw
+ * error metrics and the context comparison are available in the backtest.
  *
  * When `needsForecast` is true the tenant has no completed run yet — callers
  * MUST render an explicit empty/CTA state, not a panel with blank numbers.

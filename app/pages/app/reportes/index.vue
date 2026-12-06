@@ -185,9 +185,7 @@ const wasteTopReason = computed(() => {
   return rows.reduce((top, r) => (num(r.cost) > num(top.cost) ? r : top))
 })
 
-// F2a / HU-08-08 · Precisión: métricas realizadas en lenguaje humano. El sMAPE
-// crudo es jerga académica — se muestra como término secundario entre
-// paréntesis (rigor de tesis) pero el titular siempre es la frase narrada.
+// El titular resume la precisión para el gerente. El detalle incluye el sMAPE.
 const accSeries = computed(() => accuracy.data.value?.series ?? [])
 const accMetrics = computed(() => accuracy.data.value?.metrics ?? null)
 const accSmapeLabel = computed(() => {

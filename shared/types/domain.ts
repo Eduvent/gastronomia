@@ -329,12 +329,8 @@ export interface ForecastShoppingSuggestionsView {
 }
 
 /**
- * Narrated summary for the dashboard "Lo que se viene" panel (owner/manager,
- * E08 / HU-08-07 fase 3). Deliberately does NOT expose raw sMAPE or the
- * context-vs-no-context academic comparison (`contextImprovementPct`) — those
- * are backtest internals, not meaningful (and sometimes negative on demo
- * data) to a restaurant owner. `improvementPct` is the one credibility signal
- * worth narrating: how much better the model is than the naive baseline.
+ * Demand outlook for owners and managers. `improvementPct` compares the
+ * forecast with the seasonal baseline on the same holdout.
  */
 export interface ForecastInsightsView {
   /** True when the tenant has no completed forecast run yet. */
@@ -377,8 +373,8 @@ export interface ForecastAccuracyMetrics {
 }
 
 /**
- * View for the "Precisión del pronóstico" screen (F2a) — the thesis's
- * self-evaluation evidence. `needsMoreData: true` means too few elapsed
+ * View for the "Precisión del pronóstico" screen.
+ * `needsMoreData: true` means too few elapsed
  * forecast days exist yet for the metrics to be meaningful (includes the
  * zero-runs case); the UI MUST show an explanatory state, never a chart
  * with near-empty data. `message` carries the backend's explanation in that
