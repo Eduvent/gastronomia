@@ -1,22 +1,24 @@
-# core-ai — GastronomIA Demand Forecasting Microservice
+# GastronomIA · Servicio de inteligencia artificial
 
-Stateless FastAPI service that receives a historical time series in the POST body
-and returns demand forecasts with prediction intervals.
+El servicio calcula pronósticos de demanda por producto, genera consultas y respuestas para el chat del restaurante y extrae datos de documentos durante la configuración inicial. La [API de negocio](https://github.com/Eduvent/gastronomia-backend) coordina estas operaciones para la [aplicación web](https://github.com/Eduvent/gastronomia-frontend).
 
-## Stack
+## Desarrollo local
 
-- **Python 3.12**
-- **FastAPI** + **Uvicorn**
-- **statsforecast** (AutoETS + SeasonalNaive) — current baseline engine
-- **Pydantic v2** for validation
-- **uv** for dependency management
+Con Python 3.12 y uv instalados, ejecuta estos comandos desde el repositorio.
 
-> **Note — current engine**: The primary forecasting model is `AutoETS` from
-> `statsforecast`. This is the baseline increment. A stronger model (TimesFM 2.5
-> or Chronos-2) plugs in behind the same engine contract in a future epic
-> increment without changing any callers — see _Pluggable engines_ below.
+```bash
+uv sync --extra dev
+uv run uvicorn app.main:app --reload --port 8000
+```
 
----
+Consulta <http://localhost:8000/docs> para los contratos de entrada y salida. `GET /health` comprueba que el proceso responde.
+
+| Operación | Ruta |
+| --- | --- |
+| Pronosticar demanda con intervalos de predicción | `POST /forecast/run` |
+| Generar una consulta para la capa analítica | `POST /chat/nl2sql` |
+| Redactar la respuesta a partir de los resultados | `POST /chat/answer` |
+| Extraer campos de un documento | `POST /extract/document` |
 
 ## Pluggable engines
 
@@ -27,7 +29,7 @@ can change without touching request/response shapes, the backtest, or callers.
 | Engine key      | Model                                  | Status                                   |
 | --------------- | -------------------------------------- | ---------------------------------------- |
 | `statsforecast` | AutoETS (+ numpy fallback)             | ✅ implemented (default baseline)        |
-| `seasonalnaive` | SeasonalNaive                          | ✅ implemented (thesis baseline)         |
+| `seasonalnaive` | SeasonalNaive                          | ✅ implemented (seasonal benchmark)         |
 | `ml`            | LightGBM (+ calendar/weather features) | ✅ implemented (HU-08-07)                |
 | `timesfm`       | TimesFM 2.5                            | 🔌 wired — adapter pending (E08)         |
 | `chronos`       | Chronos-2                              | 🔌 wired — adapter pending               |
@@ -86,15 +88,6 @@ proyectada"`). `impact_pct` is the average historical uplift of that event
 - **`backtest.model_smape_no_context`**: when `use_context=true` and the
   resolved engine is `ml`, the same holdout re-run WITHOUT context features —
   the univariate-vs-exogenous comparison.
-
----
-
-## Setup and run
-
-```bash
-uv sync --extra dev
-uv run uvicorn app.main:app --reload --port 8000
-```
 
 ---
 

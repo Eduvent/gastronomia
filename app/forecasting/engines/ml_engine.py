@@ -14,8 +14,7 @@ both are Nixtla-adjacent so either was acceptable):
   This service always trains exactly one series per request (and retrains
   from scratch every time — see below), so that advantage doesn't apply here.
 - A hand-rolled matrix keeps every feature (lags, calendar, weather) visible
-  in one place, which matters for a thesis that has to explain *why* a number
-  moved, not just produce it.
+  in one place so maintainers can trace a change in predicted demand.
 
 Retraining: this engine is retrained on the full submitted `history` on every
 single call (explicit product requirement — the model must "relearn" from

@@ -7,9 +7,7 @@ Three layers of "special day" signal feed the forecast:
    long weekends) but most don't specifically drive a *restaurant's* demand.
 2. **A curated gastronomic calendar** — dates that specifically move demand
    in a Lima restobar even though most of them are NOT official holidays
-   (San Valentín, Día de la Madre, Día del Ceviche...). These are sourced
-   from the product/thesis brief, not from any external feed, so they are
-   kept here as an explicit, reviewable list instead of hidden magic dates.
+   (San Valentín, Día de la Madre, Día del Ceviche...). The product maintains these dates in a reviewable list.
 3. **Payday windows** — QUINCENA (15th) and FIN DE MES (last calendar day of
    the month), the two paydays that drive Peruvian household spending.
    Unlike the events above (single day), a payday's effect on restaurant
@@ -91,10 +89,10 @@ def _nth_weekday_of_month(year: int, month: int, weekday: int, n: int) -> date:
 
 
 def _gastro_events_for_year(year: int) -> dict[date, str]:
-    """Curated demand-moving dates for a Motif Restobar-style restaurant in Lima.
+    """Curated demand-moving dates for restaurants in Lima.
 
-    Not sourced from any calendar API — these are business-curated per the
-    thesis brief. Fixed dates are literals; movable ones use the "n-th
+    The restaurant calendar includes both fixed and movable dates.
+    Fixed dates are literals. Movable dates use the "n-th
     weekday of month" rule that actually defines them (e.g. "2nd Sunday of
     May" for Mother's Day in Peru).
     """

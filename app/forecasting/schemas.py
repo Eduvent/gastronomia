@@ -71,7 +71,7 @@ class BacktestMetrics(BaseModel):
     improvement_pct: float
     # Only populated when use_context=True and the resolved engine is "ml":
     # the same holdout re-run WITHOUT context features, so the response can
-    # show "univariate vs +exogenous" — the thesis' core comparison.
+    # compare the effect of calendar and weather features on forecast error.
     model_smape_no_context: float | None = None
 
 

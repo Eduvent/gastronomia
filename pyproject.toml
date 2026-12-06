@@ -1,7 +1,7 @@
 [project]
 name = "core-ai"
 version = "0.1.0"
-description = "GastronomIA core-ai microservice — demand forecasting"
+description = "GastronomIA service for demand forecasting, analytics chat and document extraction"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [

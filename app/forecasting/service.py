@@ -163,7 +163,7 @@ def forecast(
         else:
             improvement = 0.0
 
-        # Academic comparison (ticket §4): when context is active and the
+        # When context is active and the
         # resolved engine actually consumes it, re-run the SAME holdout
         # without context so the response shows "univariate vs +exogenous".
         model_smape_no_context: float | None = None

@@ -1,6 +1,6 @@
 """SeasonalNaive baseline engine.
 
-The explicit thesis baseline (HU-08-08): a deterministic seasonal-naive forecast
+The reference model for forecast accuracy uses a deterministic seasonal-naive forecast
 with empirical prediction bands. Always available, never auto-selected — it is the
 yardstick the real model must beat, exposed here so it can be requested directly.
 """

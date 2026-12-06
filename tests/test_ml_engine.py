@@ -189,7 +189,7 @@ class TestAutoSelectionRespectsUseContext:
 
 
 class TestBacktestBeatsNaiveWithContext:
-    """Core thesis claim (ticket §4): on a series with a real holiday-anchored
+    """On a series with a holiday-anchored
     spike that a fixed weekly lag cannot see coming, the context-aware ML
     engine should out-perform both the seasonal-naive baseline AND its own
     context-free run on the same holdout.
@@ -228,10 +228,8 @@ class TestBacktestBeatsNaiveWithContext:
 
 
 class TestBacktestBeatsNaiveWithPaydayContext:
-    """Same thesis claim as `TestBacktestBeatsNaiveWithContext` but for the
-    payday (quincena/fin-de-mes) signal instead of a yearly holiday: a
-    twice-a-month spike a fixed weekly lag cannot see coming, which
-    `is_payday_window` should let the ML engine anticipate.
+    """Payday features should help anticipate twice-monthly demand spikes.
+    A fixed weekly lag misses spikes tied to the middle or end of the month.
     """
 
     def setup_method(self):
