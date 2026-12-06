@@ -1,6 +1,6 @@
 # HU-01-04 — Gestión de roles y permisos (RBAC)
 
-> **Épica:** E01 · **Sprint:** S1 · **Must · SP 5 · Deps HU-01-01 · iE3.2**
+> **Épica:** E01 · **Sprint:** S1 · **Must · SP 5 · Deps HU-01-01**
 > **Estado:** 🟢 núcleo completo (gating + 403). Fuente: `Product Backlog.md` → HU-01-04.
 > Construye sobre HU-01-02 (JWT con `roles`). Roles reconciliados a 3 (ver `TRACEABILITY.md`).
 

@@ -1,6 +1,6 @@
 # HU-12-06 — Aislamiento multi-tenant verificado (RLS)
 
-> **Épica:** E12 (DevOps) · **Sprint:** S0 · **Must · SP 5 · Deps HU-01-01 · iE3.2**
+> **Épica:** E12 (DevOps) · **Sprint:** S0 · **Must · SP 5 · Deps HU-01-01**
 > **Estado:** 🟡 casi completo (PR #4). Fuente: `Product Backlog.md` → HU-12-06.
 > (Antes numerado `HU-E01-01`; renumerado a HU-12-06 en la reconciliación 2026-06-15.)
 

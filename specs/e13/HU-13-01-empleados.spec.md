@@ -1,6 +1,6 @@
 # HU-13-01 — Registro de empleados del local
 
-> **Épica:** E13 (Personal) · **Sprint:** S-tesis · **Should** · **Estado:** 🟢 hecho.
+> **Épica:** E13 (Personal) · **Should** · **Estado:** 🟢 hecho.
 > Épica nueva fuera del backlog original E01–E12: registro básico de la planilla del
 > restaurante, con el salario como dato sensible. Base para costeo de mano de obra (E06) futuro.
 

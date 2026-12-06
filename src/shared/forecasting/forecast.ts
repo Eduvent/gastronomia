@@ -109,7 +109,7 @@ export const backtestMetricsSchema = z.object({
   improvement_pct: z.number(),
   /**
    * HU-08-07 · Mismo holdout, motor `ml`, SIN features de contexto — la
-   * comparativa académica con/sin variables exógenas. Solo se calcula cuando
+   * medición del efecto de las variables exógenas. Solo se calcula cuando
    * `use_context=true` y el motor resuelto fue `ml`; `null` en cualquier otro
    * caso. `optional` además de `nullable` porque el shape "legacy" (pre
    * HU-08-07) de `backtest` no incluye la clave — se normaliza a `null` al

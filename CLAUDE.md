@@ -4,7 +4,7 @@ Guidance for working in this repo. The authoritative architecture context is **`
 
 ## What this is
 
-**GastronomIA backend** — multi-tenant SaaS for restaurant profitability (UPC thesis, Motif Restobar). NestJS modular monolith for business logic + a separate FastAPI service for AI (forecasting + Text-to-SQL). This repo is the **NestJS app** (`apps/api` role in the eventual monorepo). Code in English, docs in Spanish.
+**GastronomIA backend** provides the business API for restaurant operations and profitability. NestJS owns business logic. The companion FastAPI service handles demand forecasting, analytics chat and document extraction. Code is in English and product documentation is in Spanish.
 
 ## Stack (reconciled with `backend.md` §2)
 
@@ -12,13 +12,13 @@ Guidance for working in this repo. The authoritative architecture context is **`
 |---|---|
 | Runtime / pkg manager | **Bun** (`bun.lock` is the source of truth — do not introduce npm/yarn lockfiles) |
 | Framework | **NestJS 11 + Fastify** (`@nestjs/platform-fastify`) |
-| Language | **TypeScript strict** (`strict: true`) — **`any` is forbidden** (`no-explicit-any: error`, ABET SO7 evidence) |
+| Language | **TypeScript strict** (`strict: true`) — **`any` is forbidden** (`no-explicit-any: error`) |
 | ORM | **Prisma 6** (`prisma-client-js` generator, `env("DATABASE_URL")`) |
 | DB | PostgreSQL 17 (Neon), pgvector for RAG |
 | Tests | **Vitest + Supertest** (SWC transforms decorators) |
 | Cache/queues | Upstash Redis + BullMQ (`ioredis` present) |
 
-> Historical note: the initial scaffold shipped Express + Jest + Prisma 7; it was reconciled to Fastify + Vitest + Prisma 6 to match the signed architecture. Keep new code on this stack.
+> Historical note: the initial scaffold shipped Express + Jest + Prisma 7; it was reconciled to Fastify + Vitest + Prisma 6 to match the current stack. Keep new code on this stack.
 
 ## Commands
 
@@ -36,28 +36,16 @@ bunx prisma migrate dev   # DB migrations (needs DATABASE_URL in .env)
 
 Copy `.env.example` → `.env` before running anything that touches the DB.
 
-## Base de datos local (desarrollo) — DECISIÓN (leer: dev partner + herramientas IA)
+## Base de datos local
 
-Para **dev/pruebas la DB corre localmente vía Docker** (Neon es solo producción/CI).
-
-```bash
-docker compose up -d     # Postgres 17 + pgvector; crea la base gastronomia_dev
-docker compose down      # detiene (datos persisten en el volumen gastronomia_pgdata)
-docker compose down -v   # detiene y BORRA los datos
-```
-
-- `docker-compose.yml` usa **`pgvector/pgvector:pg17`** (PG17 + pgvector, listo para E09/RAG).
-- `.env` apunta ahí: `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/gastronomia_dev`.
-- **NO actualizar a Prisma 7** aunque el CLI lo sugiera — el stack está fijado en **Prisma 6** a propósito (el scaffold se bajó de 7 → 6 para alinear con la arquitectura firmada).
-- **pgvector**: la imagen lo trae, pero falta `CREATE EXTENSION vector;` en una migración cuando llegue E09.
-- **RLS (crítico):** `postgres` es **superuser → bypasea RLS** (incluso FORCE). La suite RLS de E01 (4 vectores) exige un **rol NO-superuser** dueño de las tablas; se crea al construir `auth`+`tenants`.
+Usa PostgreSQL 17 con pgvector desde Docker Compose. El entorno de desarrollo y los puertos están descritos en el [README](README.md#desarrollo-local). La aplicación usa el rol `gastronomia_app` y el acceso de autenticación usa `gastronomia_auth`. Las políticas RLS y los roles se versionan en `prisma/migrations/` y `db/init/`.
 
 ## Architecture & boundaries (`backend.md` §3, §5)
 
 - **Modular monolith**: one NestJS module per bounded context (`auth`, `tenants`, `catalog`, `bom`, `pos`, `billing`, `inventory`, `costing`, `reports`, `forecasting-orchestrator`, `chat-orchestrator`, `notifications`, `ingestion`, `platform`).
 - Modules communicate **only via TypeScript interfaces** — **no cross-module imports** (enforce with `no-restricted-imports`).
 - NestJS orchestrates; **FastAPI infers**. Heavy calls go async via **BullMQ**; results via polling or SSE.
-- API is **REST + SSE** (no GraphQL). Response envelope `ApiResponse<T>` and all contracts live in `packages/shared` as **Zod** schemas (single source of truth; Pydantic mirrors on the Python side).
+- API is **REST + SSE** (no GraphQL). Response envelope `ApiResponse<T>` and all contracts live in `src/shared/` as **Zod** schemas (single source of truth; Pydantic mirrors on the Python side).
 
 ## Multi-tenancy — CRITICAL (risk R4, `backend.md` §4)
 
@@ -77,9 +65,6 @@ Authorization is fine-grained with **CASL** (gate actions, not just UI). Roles: 
 - **Forbidden**: `any`, `console.log` (use a structured logger), silent catch, magic strings/numbers, hardcoded credentials, `tenant_id` from path/query/body, cross-module imports.
 - DB naming `snake_case`; money is **PEN only**; timezone **America/Lima**.
 
-## First steps for backend work (`backend.md` §13)
+## Starting a change
 
-1. `platform` module skeleton (E12) + `packages/shared` Zod schemas (`ApiResponse`, auth, tenant).
-2. `auth` + `tenants` (E01): JWT RS256 + `SET LOCAL app.tenant_id` + the 4-vector RLS suite.
-3. Base Prisma migration with a `@TenantScoped` decorator → RLS FORCE policy generator.
-4. FastAPI stub (`/forecast/run`, `/chat/query`) behind the REST contract + BullMQ queue.
+Use the [product backlog](Product%20Backlog.md) and the [coverage map](specs/TRACEABILITY.md) to find the relevant specification, module and tests. For local setup, follow the [development guide](README.md#desarrollo-local).

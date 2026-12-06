@@ -1,6 +1,6 @@
 # HU-01-09 — Audit log de acciones críticas
 
-> **Épica:** E01 · **Sprint:** S1 · **Must · SP 5 · Deps HU-01-04 · iE3.2** · **Estado:** 🟢 hecho.
+> **Épica:** E01 · **Sprint:** S1 · **Must · SP 5 · Deps HU-01-04** · **Estado:** 🟢 hecho.
 
 ## Historia
 Como **Administrador**, quiero **un registro inmutable de las acciones críticas de mi tenant**, para **auditar quién hizo qué y cumplir Ley 29733**.

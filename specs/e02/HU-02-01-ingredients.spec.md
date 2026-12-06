@@ -1,6 +1,6 @@
 # HU-02-01 — CRUD de insumos
 
-> **Épica:** E02 (Catálogo, Recetas y Menú) · **Sprint:** S1 · **Must · SP 5 · Deps HU-01-04 · iE3.1**
+> **Épica:** E02 (Catálogo, Recetas y Menú) · **Sprint:** S1 · **Must · SP 5 · Deps HU-01-04**
 > **Estado:** 🟢 hecho. Primera HU de E02.
 
 ## Historia

@@ -869,7 +869,7 @@ model ForecastRun {
   points        Json? // [{ target_date, yhat, yhat_lo, yhat_hi }]
   // backtest incluye model_smape_no_context (HU-08-07 fase 2) cuando el motor
   // resuelto fue "ml": mismo holdout SIN contexto, para la comparativa
-  // académica con/sin variables exógenas. Sigue siendo JSON tal cual core-ai.
+  // del efecto de las variables exógenas. Sigue siendo JSON tal cual core-ai.
   backtest      Json?
   // HU-08-07 (fase 2) · Contexto exógeno (calendario peruano + clima). Ambos
   // nullable: las corridas previas a esta migración no lo tienen (lectura

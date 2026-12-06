@@ -2,7 +2,7 @@
 
 > **Épica:** E08 (Motor de Forecasting con IA) · **Sprint:** S5 · **Should** · **Estado:** 🟢 hecho (validación por día + MAPE acumulado + cobertura del intervalo). El gráfico overlay es frontend.
 
-Cierra el ciclo de calidad del modelo: compara el último pronóstico **completado** contra la demanda **real** (de `sales_history`), por día y agregado. Da al gerente confianza cuantitativa (criterio de tesis).
+Cierra el ciclo de calidad del modelo: compara el último pronóstico **completado** contra la demanda **real** (de `sales_history`), por día y agregado. El gerente puede comprobar el error antes de decidir cuánto comprar.
 
 ## Alcance del incremento
 

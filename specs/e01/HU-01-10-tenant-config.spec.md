@@ -1,6 +1,6 @@
 # HU-01-10 — Configuración de parámetros del local
 
-> **Épica:** E01 · **Sprint:** S1 · **Must · SP 3 · Deps HU-01-01 · iE3.2**
+> **Épica:** E01 · **Sprint:** S1 · **Must · SP 3 · Deps HU-01-01**
 > **Estado:** 🟢 hecho (cubre también el dato fiscal **RUC**, gap de HU-01-01).
 
 ## Historia

@@ -2,17 +2,10 @@ import { Prisma, PrismaClient } from '@prisma/client';
 import { hash } from 'bcryptjs';
 
 /**
- * Seed de DATOS DE NEGOCIO de demo — "Cevichería El Timón" (caso de estudio).
- *
- * Puebla el tenant del usuario `rcortezadmin@gmail.com` con un restaurante peruano
- * coherente y CON VIDA: insumos con stock, recetas con BOM, carta de platos, salón
- * con mesas, CIF del mes, histórico de ventas SINTÉTICO (18 meses, terminando
- * AYER — ver el generador documentado en el paso 7 de `main()`, artefacto
- * metodológico auditable para la tesis, NUNCA presentado como data real) y, sobre
- * todo, ventas REALES (Order → OrderItem → Sale → Payment) de HOY y de los
- * últimos 7 días para que el dashboard del owner/manager muestre números reales
- * (Venta hoy, tickets, top platos, margen bruto, stock bajo, mesas ocupadas,
- * sparkline 7d).
+ * Carga datos de demostración para probar la operación de un restaurante.
+ * Genera insumos, recetas, platos, mesas, costos indirectos y ventas de ejemplo.
+ * El histórico sintético cubre 18 meses hasta ayer. Los pedidos y cobros de la
+ * última semana permiten revisar los indicadores de caja y margen del dashboard.
  *
  * Usa el rol admin (BYPASSRLS) — `DATABASE_URL_ADMIN` (postgres) — porque escribe
  * cross-tenant (igual que prisma/seed.ts y los e2e). Es IDEMPOTENTE: borra primero
@@ -25,7 +18,7 @@ import { hash } from 'bcryptjs';
 const url = process.env.DATABASE_URL_ADMIN ?? process.env.DATABASE_URL;
 const prisma = new PrismaClient({ datasources: { db: { url } } });
 
-// --- objetivo (constantes del enunciado) ---
+// --- configuración del restaurante de demostración ---
 // Default; se resuelve al id REAL del tenant del usuario demo dentro de main()
 // (seed.ts crea el tenant con un id aleatorio → no acoplar a un UUID fijo).
 let TENANT_ID = 'f1d26dbd-f90a-4bbe-aa66-c8d3a208df98';
@@ -1096,15 +1089,9 @@ async function main(): Promise<void> {
     `  ✓ ${OVERHEADS.length * 2} CIF: períodos ${lastMonthPeriod} + ${period}`,
   );
 
-  // 7) Histórico de ventas SINTÉTICO (sales_history) — GENERADOR PARAMETRIZADO
-  //    (Lote B2 — artefacto metodológico, no "data bonita"). El histórico
-  //    anterior (~6 meses, sin correlación con el calendario peruano) hacía
-  //    que el backtest CON contexto exógeno saliera LEVEMENTE PEOR que sin
-  //    contexto (-0.55%) — la tesis defiende el forecast contextual como su
-  //    aporte central, así que este generador tenía que dejar de ser
-  //    cosmético y pasar a ser un artefacto auditable por el jurado.
+  // 7) Histórico sintético de ventas. Las cantidades incorporan patrones
+  // semanales y eventos del calendario peruano para probar el pronóstico.
   //
-  // ============================================================================
   // MODELO GENERATIVO (por plato × día):
   //
   //   qty = round( baseQty(plato)
@@ -1132,14 +1119,9 @@ async function main(): Promise<void> {
   //   usa el resto de este seed (nunca `Math.random()`) — reproducible:
   //   correr el seed dos veces el mismo día produce EXACTAMENTE la misma data.
   //
-  // TRANSPARENCIA (objeción del jurado — "usted diseñó la correlación que
-  // después midió"): cada constante de abajo es NOMBRADA y trae una
-  // justificación de una línea. Ninguna magnitud es caricaturesca (la más
-  // alta es 1.8×, Fiestas Patrias); los feriados de fin de año son una CAÍDA
-  // documentada (las familias cenan en casa), no "todo para arriba" — esa
-  // asimetría es justo lo que hace la simulación defendible. `sales_history`
-  // NUNCA se presenta como data real: este bloque, el docstring de arriba de
-  // este archivo y `specs/e08/HU-08-08-accuracy.spec.md` lo dicen explícito.
+  // Los multiplicadores son supuestos de la simulación. Comparar modelos
+  // sobre este histórico mide su respuesta a los patrones del generador.
+  // Para evaluar precisión operativa se requiere un histórico de ventas real.
   // ============================================================================
 
   // --- estacionalidad semanal ---------------------------------------------
@@ -1153,7 +1135,7 @@ async function main(): Promise<void> {
   // correr el backtest real (`POST /forecasting/run`) el modelo salía PEOR
   // que el baseline SeasonalNaive. Investigando la causa: NO era que el
   // contexto exógeno no ayudara (`model_smape` SÍ salía < `model_smape_no_
-  // context`, la comparativa que le importa a la tesis) — el problema era un
+  // context` en la misma ventana) — el problema era un
   // artefacto de la métrica SMAPE (`forecast-validation.util.ts` /
   // `app/metrics.py`): cuando el real es EXACTAMENTE 0, cualquier predicción
   // no-exactamente-cero anota el 200% (el máximo posible) sin importar la
@@ -1434,8 +1416,8 @@ async function main(): Promise<void> {
 
   // 7b) Movimientos de inventario type='sale' explotando el BOM POR PLATO de la
   // sales_history sembrada. Alimenta HU-05-11 (ingredient coverage) con consumo
-  // REAL por insumo — el widget muestra `avgDailyConsumption`, así que el número
-  // debe ser fiel (un jurado de tesis lo va a escrutar).
+  // por insumo según la receta. El widget usa ese consumo para calcular
+  // `avgDailyConsumption`.
   //
   // MATH (idéntica en estructura a forecasting shopping-suggestions):
   //   consumo(i, día) = Σ_{fila de venta del día}  qty_plato × BOM(i en su plato)
@@ -2143,7 +2125,7 @@ async function main(): Promise<void> {
   // Per-dish net margin = price − foodCost − cifPerUnit:
   //   Ceviche Clásico: S/42 − S/13.32 − S/13.3 = S/15.38 ✓
   //   Chicha Morada:   S/12 − S/ 3.00 − S/13.3 = −S/4.30 (thin but realistic:
-  //   cheap drink subsidised by premium dishes — good thesis talking point).
+  //   cheap drink subsidised by premium dishes).
   //
   // PRIME COST objetivo (junio, período 2026-06):
   //   revenue ≈ S/137,846 · foodCost% ≈ 30.2% · laborCost% ≈ 25.9%

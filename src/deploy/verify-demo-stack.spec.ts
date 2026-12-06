@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -16,6 +16,19 @@ import {
 } from '../../scripts/verify-demo-stack';
 
 const backendRoot = join(__dirname, '..', '..');
+
+function readFrontendReadme(): string {
+  const candidates = ['frontend', 'gastronomia-frontend', 'team-frontend'];
+  const path = candidates
+    .map((folder) => join(backendRoot, '..', folder, 'README.md'))
+    .find((file) => existsSync(file));
+  if (!path) {
+    throw new Error(
+      'Clona gastronomia-frontend junto al backend para comprobar el contrato de despliegue.',
+    );
+  }
+  return readFileSync(path, 'utf8');
+}
 
 describe('backend deploy environment contract', () => {
   it('documents Render backend env names with blank deployment placeholders', () => {
@@ -156,10 +169,7 @@ describe('secret-safe demo stack verifier helpers', () => {
 
 describe('PR3 deploy documentation contracts', () => {
   it('documents the Vercel frontend path and required production env names', () => {
-    const readme = readFileSync(
-      join(backendRoot, '..', 'team-frontend', 'README.md'),
-      'utf8',
-    );
+    const readme = readFrontendReadme();
 
     expect(readme).toContain('vercel deploy --dry --cwd frontend');
     expect(readme).toContain(
@@ -171,10 +181,7 @@ describe('PR3 deploy documentation contracts', () => {
   });
 
   it('documents demo credentials by variable name or placeholder only', () => {
-    const readme = readFileSync(
-      join(backendRoot, '..', 'team-frontend', 'README.md'),
-      'utf8',
-    );
+    const readme = readFrontendReadme();
 
     expect(readme).toContain('NUXT_DEMO_PASSWORD');
     expect(readme).toContain('<redacted>');

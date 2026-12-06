@@ -1,111 +1,52 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# GastronomIA · API para la gestión de restaurantes
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Esta API conecta los pedidos de salón y cocina con la caja, el inventario y los costos por plato. Cada restaurante tiene su propio espacio de datos. La API también coordina el pronóstico de demanda y las consultas en lenguaje natural.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Desarrollo local
 
-## Description
-
-**GastronomIA backend** — NestJS 11 + Fastify. Arquitectura completa en `backend.md` / `CLAUDE.md`. Gestor de paquetes: **Bun**.
-
-## Base de datos local (desarrollo)
-
-Para dev/pruebas la DB corre **localmente con Docker** (producción usa Neon). Setup:
+Necesitas Docker con Compose y Bun. Para usar la configuración incluida, clona los tres componentes como carpetas hermanas. Si ya los tienes en `backend/`, `core-ai/` y `frontend/`, empieza en el segundo bloque.
 
 ```bash
-cp .env.example .env       # DATABASE_URL ya apunta a la DB local
-docker compose up -d       # Postgres 17 + pgvector; crea la base gastronomia_dev
-bun install
-bun run start:dev
+git clone https://github.com/Eduvent/gastronomia-backend.git backend
+git clone https://github.com/Eduvent/gastronomia-core-ai.git core-ai
+git clone https://github.com/Eduvent/gastronomia-frontend.git frontend
 ```
 
-`docker-compose.yml` usa `pgvector/pgvector:pg17` (PG17 + pgvector para el RAG de E09). **No actualices Prisma a 7** (el stack está fijado en Prisma 6). Comandos canónicos en `CLAUDE.md`.
-
-## Project setup
+Desde un clon nuevo, genera las claves de desarrollo. El generador crea el archivo local `.env`. Compose configura las conexiones entre los contenedores.
 
 ```bash
-$ npm install
+cd backend
+bun install --frozen-lockfile
+bun run keys:gen
+docker compose up -d --build
 ```
 
-## Compile and run the project
+Comprueba que la API y el servicio de IA responden en sus respectivos puertos.
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+curl -fsS http://localhost:3001/api/health
+curl -fsS http://localhost:8000/health
 ```
 
-## Run tests
+El backend usa NestJS con Fastify, Prisma 6, PostgreSQL y Redis. El contenedor aplica las migraciones al arrancar. Para configurar la interfaz y abrir la aplicación, sigue la [guía del frontend](https://github.com/Eduvent/gastronomia-frontend#desarrollo-local).
 
-```bash
-# unit tests
-$ npm run test
+## Desarrollo y pruebas
 
-# e2e tests
-$ npm run test:e2e
+| Comando | Uso |
+| --- | --- |
+| `bun run build` | Compilar la API |
+| `bun run test` | Ejecutar las pruebas unitarias y de contratos |
+| `bun run test:e2e` | Ejecutar las pruebas de integración contra una base local dedicada a pruebas |
+| `bun run start:dev` | Iniciar la API en el host con recarga automática |
 
-# test coverage
-$ npm run test:cov
-```
+Para ejecutar la API o las pruebas de integración en el host, configura en `.env` las conexiones a PostgreSQL y Redis y la URL de `core-ai`. Las variables están en [la plantilla de configuración](.env.example).
 
-## Deployment
+## Documentación del producto
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+- [Arquitectura y límites de los servicios](backend.md)
+- [Historias de usuario y criterios de aceptación](Product%20Backlog.md)
+- [Cobertura de funcionalidades y pruebas](specs/TRACEABILITY.md)
+- [Configuración de despliegue](docs/deploy-safe-demo.md)
+- [Servicio de pronóstico, chat y extracción](https://github.com/Eduvent/gastronomia-core-ai)
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+El framework [NestJS](https://github.com/nestjs/nest/blob/master/LICENSE) se distribuye con licencia MIT.

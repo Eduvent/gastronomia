@@ -15,7 +15,7 @@ de la carta o un Excel/CSV con platos e insumos, extraer los datos con IA (core-
 y pre-cargar el catálogo del tenant en dos pasos: **preview** (sin escribir nada)
 y **commit** (el usuario confirma y se crean los registros).
 
-**Flujo de valor:** onboarding en < 5 min → retención temprana → evidencia OE3.
+**Objetivo de producto:** permitir que el restaurante complete la configuración inicial en menos de cinco minutos.
 
 ---
 

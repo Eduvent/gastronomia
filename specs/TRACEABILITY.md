@@ -1,7 +1,7 @@
 # Trazabilidad Backlog ↔ Implementación — Backend GastronomIA
 
 > Mapea las HU de `Product Backlog.md` (fuente de verdad) con specs, PRs y tests.
-> Evidencia de trazabilidad (ABET SO7). Actualizado: 2026-06-15 (E11 — importación de histórico de ventas por CSV HU-11-03/04/05, módulo `ingestion`, tabla `sales_history` con RLS FORCE; PR #34. Wizard HU-11-01 = frontend; magic-upload R2/IA y SalesDailyAggregate/forecasting diferidos).
+> Actualizado: 2026-06-15 (E11 — importación de histórico de ventas por CSV HU-11-03/04/05, módulo `ingestion`, tabla `sales_history` con RLS FORCE; PR #34. Wizard HU-11-01 = frontend; magic-upload R2/IA y SalesDailyAggregate/forecasting diferidos).
 
 ## Decisiones de reconciliación
 

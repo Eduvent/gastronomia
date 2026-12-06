@@ -2,7 +2,7 @@ import { PrismaClient } from '@prisma/client';
 import { hash } from 'bcryptjs';
 
 /**
- * Seed de DEMO — Motif Restobar Karaoke (caso de estudio de la tesis).
+ * Seed de DEMO — Motif Restobar Karaoke, el restaurante de ejemplo.
  * Crea el tenant y un usuario por rol (owner/manager/staff) para poder recorrer
  * la app con auth REAL contra la DB. Idempotente (upsert por email).
  *

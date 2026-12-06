@@ -480,7 +480,7 @@ Content-Type: application/json
 
 ---
 
-## 9. Evidencia de trazabilidad (ABET SO7)
+## 9. Cobertura de requisitos y pruebas
 
 | Requisito                                 | Test                                                        | Archivo                                                                                    |
 | ----------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------ |

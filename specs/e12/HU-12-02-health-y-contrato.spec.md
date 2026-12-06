@@ -1,6 +1,6 @@
 # HU-12-02 — Health checks (+ contrato compartido foundational)
 
-> **Épica:** E12 (DevOps) · **Sprint:** S0 · **Must · SP 2 · iE3.3**
+> **Épica:** E12 (DevOps) · **Sprint:** S0 · **Must · SP 2**
 > **Estado:** 🟢 Hecho (E12-1 readiness fix, 2026-07-01). Fuente: `Product Backlog.md` → HU-12-02.
 > (Antes `HU-E12-01` 'plataforma base'; renumerado en la reconciliación 2026-06-15.)
 

@@ -32,7 +32,7 @@ export type ForecastAccuracyPoint = z.infer<typeof forecastAccuracyPointSchema>;
 
 /**
  * Métricas agregadas sobre `series`. `smapeRealized`/`mapeRealized` son SMAPE y
- * MAPE reales (no el `backtest` académico de la corrida, que es holdout interno
+ * MAPE reales (distintos del error del `backtest` sobre el holdout interno
  * de core-ai) — SMAPE no se rompe cuando el real es 0 (insumos/platos de baja
  * rotación), por eso es la métrica principal; MAPE se expone también por ser el
  * estándar más conocido. `coveragePct` = % de días cuyo real cayó dentro de la

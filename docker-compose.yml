@@ -9,7 +9,7 @@
 #
 # El servicio `core-ai` se construye desde el repo hermano. Por defecto `../core-ai`
 # (layout de clone fresco); para clones con otro nombre, exportar CORE_AI_PATH:
-#   CORE_AI_PATH=../team-core-ai docker compose up -d
+#   CORE_AI_PATH=../gastronomia-core-ai docker compose up -d
 #
 # Producción usa Neon (PG17 + pgvector); esto es SOLO dev.
 # pgvector/pgvector:pg17 = PostgreSQL 17 + pgvector (E09/RAG: CREATE EXTENSION vector;

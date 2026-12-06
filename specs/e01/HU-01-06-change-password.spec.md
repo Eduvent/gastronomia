@@ -1,6 +1,6 @@
 # HU-01-06 — Cambio de contraseña
 
-> **Épica:** E01 · **Sprint:** S1 · **Should · SP 2 · Deps HU-01-02 · iE3.2** · **Estado:** 🟢 hecho.
+> **Épica:** E01 · **Sprint:** S1 · **Should · SP 2 · Deps HU-01-02** · **Estado:** 🟢 hecho.
 
 ## Historia
 Como **Usuario**, quiero **cambiar mi contraseña desde mi perfil**, para **mantener la seguridad de mi cuenta**.

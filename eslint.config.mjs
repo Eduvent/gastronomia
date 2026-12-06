@@ -35,7 +35,7 @@ export default tseslint.config(
   },
   {
     rules: {
-      // PROHIBIDO `any` — ABET SO7 evidence (backend.md §2, §11).
+      // Tipos explícitos en los contratos del backend (backend.md §2, §11).
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-floating-promises': 'warn',
       '@typescript-eslint/no-unsafe-argument': 'warn',

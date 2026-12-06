@@ -2,7 +2,7 @@
 
 > **Épica:** E08 (Motor de Forecasting con IA) · **Sprint:** S4 · **Must** · **Estado:** 🟢 hecho (seam de datos: `sales_history` → serie diaria zero-filled). La llamada a `core-ai` vía BullMQ + persistencia de `ForecastRun` quedan para la parte 2/2.
 
-Primer incremento construible de E08 del lado **orquestador (NestJS)**. La arquitectura firmada manda: **NestJS orquesta, `core-ai` (FastAPI) infiere** (`backend.md` §3). El microservicio `core-ai` ya existe y es *stateless*: recibe el histórico de demanda en el body (`POST /forecast/run`, `history:[{ds,y}]`, `frequency:"D"`) y devuelve el pronóstico. Lo que faltaba era el **seam de datos**: convertir el histórico de ventas (`sales_history`, importado en HU-11) en esa serie temporal regular. Eso es lo que cubre este incremento.
+Primer incremento construible de E08 del lado **orquestador (NestJS)**. El reparto de responsabilidades es el siguiente. **NestJS orquesta, `core-ai` (FastAPI) infiere** (`backend.md` §3). El microservicio `core-ai` ya existe y es *stateless*: recibe el histórico de demanda en el body (`POST /forecast/run`, `history:[{ds,y}]`, `frequency:"D"`) y devuelve el pronóstico. Lo que faltaba era el **seam de datos**: convertir el histórico de ventas (`sales_history`, importado en HU-11) en esa serie temporal regular. Eso es lo que cubre este incremento.
 
 Módulo nuevo `forecasting` (`ForecastingController` + `ForecastingService` + `sales-aggregation.util`), registrado en `app.module.ts`. **No crea tablas**: lee `sales_history` vía `runInTenant` (RLS FORCE) y agrega en memoria. La agregación vive en una **util pura** (`sales-aggregation.util.ts`, sin DB) — testeable a nivel unitario, igual que `csv.util`/`report-window.util` de E07.
 

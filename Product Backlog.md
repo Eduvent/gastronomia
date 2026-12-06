@@ -4,116 +4,116 @@
 **Total:** 102 historias de usuario · 12 épicas  
 **Formato:** Como [rol] / Quiero [funcionalidad] / Para [valor]. Criterios de aceptación en Gherkin.
 
-> Prioridad: **Must** / **Should** / **Could** · SP = Story Points · Sprint = sprint asignado · iE_ID = requisito de ingeniería asociado.
+> Prioridad: **Must** / **Should** / **Could** · SP = Story Points · Sprint = sprint asignado.
 
 ---
 
 ## Resumen
 
-| ID HU | Épica | Título | Prioridad | SP | Sprint | Dependencias | iE_ID |
-|-------|-------|--------|-----------|----|--------|--------------|-------|
-| HU-01-01 | E01 | Registro de restaurante (tenant) | Must | 5 | S1 | — | iE3.2 |
-| HU-01-02 | E01 | Login con email y password | Must | 3 | S1 | — | iE3.2 |
-| HU-01-03 | E01 | Refresh token con rotacion | Must | 3 | S1 | HU-01-02 | iE3.2 |
-| HU-01-04 | E01 | Gestion de roles y permisos (RBAC) | Must | 5 | S1 | HU-01-01 | iE3.2 |
-| HU-01-05 | E01 | Invitacion de usuarios por email | Must | 5 | S1 | HU-01-04 | iE3.2 |
-| HU-01-06 | E01 | Cambio de contraseña | Should | 2 | S1 | HU-01-02 | iE3.2 |
-| HU-01-07 | E01 | Recuperacion de contraseña | Should | 3 | S1 | HU-01-02 | iE3.2 |
-| HU-01-08 | E01 | Cierre de sesion | Must | 1 | S1 | HU-01-02 | iE3.2 |
-| HU-01-09 | E01 | Audit log de acciones criticas | Must | 5 | S1 | HU-01-04 | iE3.2 |
-| HU-01-10 | E01 | Configuracion de parametros del local | Must | 3 | S1 | HU-01-01 | iE3.2 |
-| HU-02-01 | E02 | CRUD de insumos | Must | 5 | S1 | HU-01-04 | iE3.1 |
-| HU-02-02 | E02 | Carga masiva de insumos via Excel | Should | 5 | S2 | HU-02-01 | iE3.1 |
-| HU-02-03 | E02 | Gestion de unidades de medida con conversion | Must | 3 | S1 | — | iE3.1 |
-| HU-02-04 | E02 | Gestion de categorias jerarquicas | Should | 2 | S1 | — | iE3.1 |
-| HU-02-05 | E02 | CRUD de proveedores | Must | 3 | S1 | HU-01-04 | iE3.1 |
-| HU-02-06 | E02 | Asociar productos con proveedores | Should | 3 | S2 | HU-02-01,HU-02-05 | iE3.1 |
-| HU-02-07 | E02 | Crear receta estandarizada (BOM) | Must | 8 | S2 | HU-02-01,HU-02-03 | iE3.1 |
-| HU-02-08 | E02 | Soportar sub-recetas anidadas | Should | 5 | S2 | HU-02-07 | iE3.1 |
-| HU-02-09 | E02 | Versionado de recetas | Should | 5 | S2 | HU-02-07 | iE3.1 |
-| HU-02-10 | E02 | Crear plato del menu | Must | 3 | S2 | HU-02-07 | iE3.1 |
-| HU-02-11 | E02 | Gestion de modificadores | Should | 2 | S3 | HU-02-10 | iE3.1 |
-| HU-02-12 | E02 | Gestion de categorias del menu | Should | 2 | S2 | — | iE3.1 |
-| HU-02-13 | E02 | Disponibilidad por horario | Could | 3 | S3 | HU-02-10 | iE3.1 |
-| HU-02-14 | E02 | Foto del plato | Should | 2 | S3 | HU-02-10 | iE3.1 |
-| HU-03-01 | E03 | Configurar zonas y mesas | Must | 3 | S2 | — | iE3.1 |
-| HU-03-02 | E03 | Vista mapa de mesas con estado real-time | Must | 5 | S2 | HU-03-01 | iE3.1 |
-| HU-03-03 | E03 | Abrir mesa | Must | 2 | S2 | HU-03-02 | iE3.1 |
-| HU-03-04 | E03 | Tomar orden | Must | 5 | S2 | HU-03-03 | iE3.1 |
-| HU-03-05 | E03 | Aplicar modificadores | Must | 3 | S3 | HU-03-04,HU-02-11 | iE3.1 |
-| HU-03-06 | E03 | Enviar comanda a cocina | Must | 5 | S2 | HU-03-04 | iE3.1 |
-| HU-03-07 | E03 | Vista KDS por estacion | Must | 8 | S2 | HU-03-06 | iE3.1 |
-| HU-03-08 | E03 | Marcar item en preparacion | Must | 3 | S2 | HU-03-07 | iE3.1 |
-| HU-03-09 | E03 | Marcar item listo | Must | 3 | S2 | HU-03-08 | iE3.1 |
-| HU-03-10 | E03 | Marcar item servido | Should | 2 | S3 | HU-03-09 | iE3.1 |
-| HU-03-11 | E03 | Anular orden con razon | Must | 3 | S2 | HU-03-04 | iE3.1 |
-| HU-03-12 | E03 | Solicitar cuenta | Should | 2 | S3 | HU-03-04 | iE3.1 |
-| HU-04-01 | E04 | Generar pre-cuenta | Must | 3 | S3 | HU-03-04 | iE3.1 |
-| HU-04-02 | E04 | Generar cuenta final | Must | 5 | S3 | HU-04-01 | iE3.1 |
-| HU-04-03 | E04 | Division de cuenta por comensal | Should | 5 | S3 | HU-04-02 | iE3.1 |
-| HU-04-04 | E04 | Registrar pago en efectivo | Must | 3 | S3 | HU-04-02 | iE3.1 |
-| HU-04-05 | E04 | Registrar pago electronico (Yape, Plin, tarjeta) | Must | 3 | S3 | HU-04-02 | iE3.1 |
-| HU-04-06 | E04 | Pago mixto | Should | 3 | S3 | HU-04-04,HU-04-05 | iE3.1 |
-| HU-04-07 | E04 | Anular ticket | Should | 3 | S3 | HU-04-04 | iE3.1 |
-| HU-04-08 | E04 | Cierre Z del dia | Must | 5 | S4 | HU-04-04,HU-04-05 | iE3.1 |
-| HU-05-01 | E05 | Ver stock actual (kardex) | Must | 3 | S3 | HU-02-01 | iE3.1 |
-| HU-05-02 | E05 | Registrar entrada manual de stock | Must | 3 | S3 | HU-05-01 | iE3.1 |
-| HU-05-03 | E05 | Registrar salida manual | Should | 3 | S3 | HU-05-01 | iE3.1 |
-| HU-05-04 | E05 | Crear orden de compra | Must | 5 | S3 | HU-02-05 | iE3.1 |
-| HU-05-05 | E05 | Enviar OC al proveedor | Should | 3 | S3 | HU-05-04 | iE3.1 |
-| HU-05-06 | E05 | Recepcionar OC (parcial o total) | Must | 5 | S3 | HU-05-05 | iE3.1 |
-| HU-05-07 | E05 | Cancelar OC | Could | 2 | S4 | HU-05-04 | iE3.1 |
-| HU-05-08 | E05 | Registrar merma con razon | Must | 3 | S3 | HU-05-01 | iE3.1 |
-| HU-05-09 | E05 | Ver historico de mermas | Should | 3 | S4 | HU-05-08 | iE3.1 |
-| HU-05-10 | E05 | Alertas de stock bajo | Must | 3 | S4 | HU-05-01 | iE3.1 |
-| HU-05-11 | E05 | Detectar anomalias de mermas con IA | Could | 5 | S5 | HU-05-08,HU-08-01 | iE3.1 |
-| HU-06-01 | E06 | Calculo dinamico de costo por plato | Must | 8 | S3 | HU-02-07 | iE3.1 |
-| HU-06-02 | E06 | Gestion de costos indirectos (CIF) mensuales | Must | 5 | S3 | — | iE3.1 |
-| HU-06-03 | E06 | Distribucion prorrateada de CIF | Must | 5 | S4 | HU-06-02 | iE3.1 |
-| HU-06-04 | E06 | Calculo de margen unitario por plato | Must | 3 | S3 | HU-06-01 | iE3.1 |
-| HU-06-05 | E06 | Sugerencia de precio por margen objetivo | Should | 5 | S4 | HU-06-04,HU-09-01 | iE3.1 |
-| HU-06-06 | E06 | Cierre de periodo mensual | Should | 3 | S4 | HU-06-03 | iE3.1 |
-| HU-06-07 | E06 | Comparativo Costo Real vs Costo Teorico | Could | 5 | S5 | HU-06-01,HU-05-01 | iE3.1 |
-| HU-07-01 | E07 | Dashboard de admin | Must | 8 | S4 | — | iE3.1 |
-| HU-07-02 | E07 | Dashboard de gerente (operativo) | Must | 5 | S4 | — | iE3.1 |
-| HU-07-03 | E07 | Dashboard de cajero (caja del dia) | Must | 3 | S4 | — | iE3.1 |
-| HU-07-04 | E07 | Reporte de ventas | Must | 5 | S4 | — | iE3.1 |
-| HU-07-05 | E07 | Reporte de inventario | Must | 3 | S4 | HU-05-01 | iE3.1 |
-| HU-07-06 | E07 | Reporte de food cost | Should | 5 | S5 | HU-06-01 | iE3.1 |
-| HU-07-07 | E07 | Reporte de mermas | Should | 3 | S4 | HU-05-09 | iE3.1 |
-| HU-07-08 | E07 | Analisis Pareto de platos | Should | 5 | S5 | — | iE3.1 |
-| HU-07-09 | E07 | Cierre Z (cierre del dia) | Must | 3 | S4 | HU-04-08 | iE3.1 |
-| HU-07-10 | E07 | Exportacion PDF/Excel/CSV | Should | 5 | S5 | HU-07-04 | iE3.1 |
-| HU-08-01 | E08 | Configurar parametros de forecasting | Must | 5 | S4 | — | iE4.1 |
-| HU-08-02 | E08 | Ejecutar forecast manual | Must | 5 | S4 | HU-08-01 | iE4.1 |
-| HU-08-03 | E08 | Ejecutar forecast automatico semanal | Must | 3 | S4 | HU-08-02 | iE4.1 |
-| HU-08-04 | E08 | Ver predicciones por plato | Must | 5 | S4 | HU-08-02 | iE4.1 |
-| HU-08-05 | E08 | Comparar prediccion vs realidad | Should | 5 | S5 | HU-08-04 | iE4.1 |
-| HU-08-06 | E08 | Sugerencias de compra basadas en forecast | Should | 8 | S5 | HU-08-04,HU-05-01 | iE4.1 |
-| HU-08-07 | E08 | Variables exogenas peruanas | Must | 5 | S4 | HU-08-02 | iE4.1 |
-| HU-08-08 | E08 | Evaluacion del modelo (MAPE, sMAPE) | Must | 5 | S5 | HU-08-05 | iE4.1 |
-| HU-09-01 | E09 | Conversacion con IA en lenguaje natural | Must | 13 | S5 | — | iE4.2 |
-| HU-09-02 | E09 | Visualizar SQL generado y citaciones | Should | 3 | S5 | HU-09-01 | iE4.2 |
-| HU-09-03 | E09 | Historial de conversaciones | Should | 3 | S5 | HU-09-01 | iE4.2 |
-| HU-09-04 | E09 | Feedback de respuestas | Could | 2 | S5 | HU-09-01 | iE4.2 |
-| HU-09-05 | E09 | Streaming de respuestas en tiempo real | Should | 5 | S5 | HU-09-01 | iE4.2 |
-| HU-09-06 | E09 | Defense-in-depth de SQL | Must | 13 | S5 | HU-09-01 | iE4.2 |
-| HU-09-07 | E09 | Sugerencias contextuales | Could | 3 | S5 | HU-09-01 | iE4.2 |
-| HU-10-01 | E10 | Notificacion in-app | Must | 3 | S4 | — | iE3.1 |
-| HU-10-02 | E10 | Notificacion por email | Should | 3 | S4 | HU-10-01 | iE3.1 |
-| HU-10-03 | E10 | Preferencias de notificacion | Should | 3 | S4 | HU-10-01 | iE3.1 |
-| HU-10-04 | E10 | Alertas accionables de IA | Should | 3 | S5 | HU-08-06,HU-05-11 | iE3.1 |
-| HU-11-01 | E11 | Wizard de migracion guiado | Should | 8 | S1 | HU-01-10 | iE3.1 |
-| HU-11-02 | E11 | Importar productos desde Excel/CSV | Should | 5 | S1 | HU-11-01,HU-02-02 | iE3.1 |
-| HU-11-03 | E11 | Importar historico de ventas | Should | 8 | S2 | HU-11-01 | iE3.1 |
-| HU-11-04 | E11 | Idempotencia de la importacion | Must | 3 | S2 | HU-11-02 | iE3.1 |
-| HU-11-05 | E11 | Validar e identificar errores antes de importar | Should | 5 | S2 | HU-11-02 | iE3.1 |
-| HU-12-01 | E12 | Despliegue automatizado CI/CD | Must | 8 | S0 | — | iE3.3 |
-| HU-12-02 | E12 | Health checks | Must | 2 | S0 | — | iE3.3 |
-| HU-12-03 | E12 | Logs estructurados con correlacion | Must | 3 | S0 | — | iE3.3 |
-| HU-12-04 | E12 | Metricas y traces (OpenTelemetry) | Should | 5 | S0 | — | iE3.3 |
-| HU-12-05 | E12 | Backup automatico | Must | 3 | S0 | — | iE3.3 |
-| HU-12-06 | E12 | Aislamiento multi-tenant verificado (RLS) | Must | 5 | S0 | HU-01-01 | iE3.2 |
+| ID HU | Épica | Título | Prioridad | SP | Sprint | Dependencias |
+|-------|-------|--------|-----------|----|--------|--------------|
+| HU-01-01 | E01 | Registro de restaurante (tenant) | Must | 5 | S1 | — |
+| HU-01-02 | E01 | Login con email y password | Must | 3 | S1 | — |
+| HU-01-03 | E01 | Refresh token con rotacion | Must | 3 | S1 | HU-01-02 |
+| HU-01-04 | E01 | Gestion de roles y permisos (RBAC) | Must | 5 | S1 | HU-01-01 |
+| HU-01-05 | E01 | Invitacion de usuarios por email | Must | 5 | S1 | HU-01-04 |
+| HU-01-06 | E01 | Cambio de contraseña | Should | 2 | S1 | HU-01-02 |
+| HU-01-07 | E01 | Recuperacion de contraseña | Should | 3 | S1 | HU-01-02 |
+| HU-01-08 | E01 | Cierre de sesion | Must | 1 | S1 | HU-01-02 |
+| HU-01-09 | E01 | Audit log de acciones criticas | Must | 5 | S1 | HU-01-04 |
+| HU-01-10 | E01 | Configuracion de parametros del local | Must | 3 | S1 | HU-01-01 |
+| HU-02-01 | E02 | CRUD de insumos | Must | 5 | S1 | HU-01-04 |
+| HU-02-02 | E02 | Carga masiva de insumos via Excel | Should | 5 | S2 | HU-02-01 |
+| HU-02-03 | E02 | Gestion de unidades de medida con conversion | Must | 3 | S1 | — |
+| HU-02-04 | E02 | Gestion de categorias jerarquicas | Should | 2 | S1 | — |
+| HU-02-05 | E02 | CRUD de proveedores | Must | 3 | S1 | HU-01-04 |
+| HU-02-06 | E02 | Asociar productos con proveedores | Should | 3 | S2 | HU-02-01,HU-02-05 |
+| HU-02-07 | E02 | Crear receta estandarizada (BOM) | Must | 8 | S2 | HU-02-01,HU-02-03 |
+| HU-02-08 | E02 | Soportar sub-recetas anidadas | Should | 5 | S2 | HU-02-07 |
+| HU-02-09 | E02 | Versionado de recetas | Should | 5 | S2 | HU-02-07 |
+| HU-02-10 | E02 | Crear plato del menu | Must | 3 | S2 | HU-02-07 |
+| HU-02-11 | E02 | Gestion de modificadores | Should | 2 | S3 | HU-02-10 |
+| HU-02-12 | E02 | Gestion de categorias del menu | Should | 2 | S2 | — |
+| HU-02-13 | E02 | Disponibilidad por horario | Could | 3 | S3 | HU-02-10 |
+| HU-02-14 | E02 | Foto del plato | Should | 2 | S3 | HU-02-10 |
+| HU-03-01 | E03 | Configurar zonas y mesas | Must | 3 | S2 | — |
+| HU-03-02 | E03 | Vista mapa de mesas con estado real-time | Must | 5 | S2 | HU-03-01 |
+| HU-03-03 | E03 | Abrir mesa | Must | 2 | S2 | HU-03-02 |
+| HU-03-04 | E03 | Tomar orden | Must | 5 | S2 | HU-03-03 |
+| HU-03-05 | E03 | Aplicar modificadores | Must | 3 | S3 | HU-03-04,HU-02-11 |
+| HU-03-06 | E03 | Enviar comanda a cocina | Must | 5 | S2 | HU-03-04 |
+| HU-03-07 | E03 | Vista KDS por estacion | Must | 8 | S2 | HU-03-06 |
+| HU-03-08 | E03 | Marcar item en preparacion | Must | 3 | S2 | HU-03-07 |
+| HU-03-09 | E03 | Marcar item listo | Must | 3 | S2 | HU-03-08 |
+| HU-03-10 | E03 | Marcar item servido | Should | 2 | S3 | HU-03-09 |
+| HU-03-11 | E03 | Anular orden con razon | Must | 3 | S2 | HU-03-04 |
+| HU-03-12 | E03 | Solicitar cuenta | Should | 2 | S3 | HU-03-04 |
+| HU-04-01 | E04 | Generar pre-cuenta | Must | 3 | S3 | HU-03-04 |
+| HU-04-02 | E04 | Generar cuenta final | Must | 5 | S3 | HU-04-01 |
+| HU-04-03 | E04 | Division de cuenta por comensal | Should | 5 | S3 | HU-04-02 |
+| HU-04-04 | E04 | Registrar pago en efectivo | Must | 3 | S3 | HU-04-02 |
+| HU-04-05 | E04 | Registrar pago electronico (Yape, Plin, tarjeta) | Must | 3 | S3 | HU-04-02 |
+| HU-04-06 | E04 | Pago mixto | Should | 3 | S3 | HU-04-04,HU-04-05 |
+| HU-04-07 | E04 | Anular ticket | Should | 3 | S3 | HU-04-04 |
+| HU-04-08 | E04 | Cierre Z del dia | Must | 5 | S4 | HU-04-04,HU-04-05 |
+| HU-05-01 | E05 | Ver stock actual (kardex) | Must | 3 | S3 | HU-02-01 |
+| HU-05-02 | E05 | Registrar entrada manual de stock | Must | 3 | S3 | HU-05-01 |
+| HU-05-03 | E05 | Registrar salida manual | Should | 3 | S3 | HU-05-01 |
+| HU-05-04 | E05 | Crear orden de compra | Must | 5 | S3 | HU-02-05 |
+| HU-05-05 | E05 | Enviar OC al proveedor | Should | 3 | S3 | HU-05-04 |
+| HU-05-06 | E05 | Recepcionar OC (parcial o total) | Must | 5 | S3 | HU-05-05 |
+| HU-05-07 | E05 | Cancelar OC | Could | 2 | S4 | HU-05-04 |
+| HU-05-08 | E05 | Registrar merma con razon | Must | 3 | S3 | HU-05-01 |
+| HU-05-09 | E05 | Ver historico de mermas | Should | 3 | S4 | HU-05-08 |
+| HU-05-10 | E05 | Alertas de stock bajo | Must | 3 | S4 | HU-05-01 |
+| HU-05-11 | E05 | Detectar anomalias de mermas con IA | Could | 5 | S5 | HU-05-08,HU-08-01 |
+| HU-06-01 | E06 | Calculo dinamico de costo por plato | Must | 8 | S3 | HU-02-07 |
+| HU-06-02 | E06 | Gestion de costos indirectos (CIF) mensuales | Must | 5 | S3 | — |
+| HU-06-03 | E06 | Distribucion prorrateada de CIF | Must | 5 | S4 | HU-06-02 |
+| HU-06-04 | E06 | Calculo de margen unitario por plato | Must | 3 | S3 | HU-06-01 |
+| HU-06-05 | E06 | Sugerencia de precio por margen objetivo | Should | 5 | S4 | HU-06-04,HU-09-01 |
+| HU-06-06 | E06 | Cierre de periodo mensual | Should | 3 | S4 | HU-06-03 |
+| HU-06-07 | E06 | Comparativo Costo Real vs Costo Teorico | Could | 5 | S5 | HU-06-01,HU-05-01 |
+| HU-07-01 | E07 | Dashboard de admin | Must | 8 | S4 | — |
+| HU-07-02 | E07 | Dashboard de gerente (operativo) | Must | 5 | S4 | — |
+| HU-07-03 | E07 | Dashboard de cajero (caja del dia) | Must | 3 | S4 | — |
+| HU-07-04 | E07 | Reporte de ventas | Must | 5 | S4 | — |
+| HU-07-05 | E07 | Reporte de inventario | Must | 3 | S4 | HU-05-01 |
+| HU-07-06 | E07 | Reporte de food cost | Should | 5 | S5 | HU-06-01 |
+| HU-07-07 | E07 | Reporte de mermas | Should | 3 | S4 | HU-05-09 |
+| HU-07-08 | E07 | Analisis Pareto de platos | Should | 5 | S5 | — |
+| HU-07-09 | E07 | Cierre Z (cierre del dia) | Must | 3 | S4 | HU-04-08 |
+| HU-07-10 | E07 | Exportacion PDF/Excel/CSV | Should | 5 | S5 | HU-07-04 |
+| HU-08-01 | E08 | Configurar parametros de forecasting | Must | 5 | S4 | — |
+| HU-08-02 | E08 | Ejecutar forecast manual | Must | 5 | S4 | HU-08-01 |
+| HU-08-03 | E08 | Ejecutar forecast automatico semanal | Must | 3 | S4 | HU-08-02 |
+| HU-08-04 | E08 | Ver predicciones por plato | Must | 5 | S4 | HU-08-02 |
+| HU-08-05 | E08 | Comparar prediccion vs realidad | Should | 5 | S5 | HU-08-04 |
+| HU-08-06 | E08 | Sugerencias de compra basadas en forecast | Should | 8 | S5 | HU-08-04,HU-05-01 |
+| HU-08-07 | E08 | Variables exogenas peruanas | Must | 5 | S4 | HU-08-02 |
+| HU-08-08 | E08 | Evaluacion del modelo (MAPE, sMAPE) | Must | 5 | S5 | HU-08-05 |
+| HU-09-01 | E09 | Conversacion con IA en lenguaje natural | Must | 13 | S5 | — |
+| HU-09-02 | E09 | Visualizar SQL generado y citaciones | Should | 3 | S5 | HU-09-01 |
+| HU-09-03 | E09 | Historial de conversaciones | Should | 3 | S5 | HU-09-01 |
+| HU-09-04 | E09 | Feedback de respuestas | Could | 2 | S5 | HU-09-01 |
+| HU-09-05 | E09 | Streaming de respuestas en tiempo real | Should | 5 | S5 | HU-09-01 |
+| HU-09-06 | E09 | Defense-in-depth de SQL | Must | 13 | S5 | HU-09-01 |
+| HU-09-07 | E09 | Sugerencias contextuales | Could | 3 | S5 | HU-09-01 |
+| HU-10-01 | E10 | Notificacion in-app | Must | 3 | S4 | — |
+| HU-10-02 | E10 | Notificacion por email | Should | 3 | S4 | HU-10-01 |
+| HU-10-03 | E10 | Preferencias de notificacion | Should | 3 | S4 | HU-10-01 |
+| HU-10-04 | E10 | Alertas accionables de IA | Should | 3 | S5 | HU-08-06,HU-05-11 |
+| HU-11-01 | E11 | Wizard de migracion guiado | Should | 8 | S1 | HU-01-10 |
+| HU-11-02 | E11 | Importar productos desde Excel/CSV | Should | 5 | S1 | HU-11-01,HU-02-02 |
+| HU-11-03 | E11 | Importar historico de ventas | Should | 8 | S2 | HU-11-01 |
+| HU-11-04 | E11 | Idempotencia de la importacion | Must | 3 | S2 | HU-11-02 |
+| HU-11-05 | E11 | Validar e identificar errores antes de importar | Should | 5 | S2 | HU-11-02 |
+| HU-12-01 | E12 | Despliegue automatizado CI/CD | Must | 8 | S0 | — |
+| HU-12-02 | E12 | Health checks | Must | 2 | S0 | — |
+| HU-12-03 | E12 | Logs estructurados con correlacion | Must | 3 | S0 | — |
+| HU-12-04 | E12 | Metricas y traces (OpenTelemetry) | Should | 5 | S0 | — |
+| HU-12-05 | E12 | Backup automatico | Must | 3 | S0 | — |
+| HU-12-06 | E12 | Aislamiento multi-tenant verificado (RLS) | Must | 5 | S0 | HU-01-01 |
 
 ---
 
@@ -125,7 +125,7 @@ _Onboarding del restaurante, autenticacion, autorizacion (RBAC), refresh tokens,
 
 #### HU-01-01 · Registro de restaurante (tenant)
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** — · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** —
 
 > 🟡 **Parcial (PR #5):** tenant + owner + auto-login ✅. RUC se setea vía config (HU-01-10). **Email de bienvenida DIFERIDO** (requiere Resend).
 
@@ -143,7 +143,7 @@ AND el admin queda autenticado automaticamente
 
 #### HU-01-02 · Login con email y password
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** — · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** —
 
 Como **Usuario**, quiero **iniciar sesion con mi email y contraseña**, para **acceder a las funciones segun mi rol asignado**.
 
@@ -161,7 +161,7 @@ THEN la cuenta se bloquea por 15 minutos
 
 #### HU-01-03 · Refresh token con rotacion
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** HU-01-02 · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** HU-01-02
 
 Como **Usuario**, quiero **renovar mi sesion automaticamente sin volver a ingresar credenciales**, para **mantener una experiencia continua sin perder mi trabajo**.
 
@@ -178,7 +178,7 @@ THEN se revocan TODOS los tokens del usuario y se cierra sesion
 
 #### HU-01-04 · Gestion de roles y permisos (RBAC)
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-01-01 · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-01-01
 
 > **Reconciliado 2026-06-15:** roles = **3** (Owner / Manager / Staff), no 5 — alineado con el frontend ya implementado (42 pantallas con gating) y `backend.md`. Ver `specs/TRACEABILITY.md`.
 
@@ -197,7 +197,7 @@ THEN recibe HTTP 403 Forbidden
 
 #### HU-01-05 · Invitacion de usuarios por email
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-01-04 · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-01-04
 
 > 🔲 **DIFERIDO (2026-06-15):** requiere **servicio de correo** (Resend, backend.md §2) para enviar el link de invitación. Se retoma al integrar el correo. Estado en `specs/TRACEABILITY.md`.
 
@@ -215,7 +215,7 @@ AND queda asociado al tenant del invitador
 
 #### HU-01-06 · Cambio de contraseña
 
-**Prioridad:** Should · **SP:** 2 · **Sprint:** S1 · **Dependencias:** HU-01-02 · **iE_ID:** iE3.2
+**Prioridad:** Should · **SP:** 2 · **Sprint:** S1 · **Dependencias:** HU-01-02
 
 > ✅ **Implementado (PR #11)** salvo la *notificación por email del cambio*, **diferida** (requiere Resend). El cambio + revocación de sesiones sí está.
 
@@ -233,7 +233,7 @@ AND se notifica por email del cambio
 
 #### HU-01-07 · Recuperacion de contraseña
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S1 · **Dependencias:** HU-01-02 · **iE_ID:** iE3.2
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S1 · **Dependencias:** HU-01-02
 
 > 🔲 **DIFERIDO (2026-06-15):** requiere **servicio de correo** (Resend) para enviar el link de recuperación. Se retoma al integrar el correo. Estado en `specs/TRACEABILITY.md`.
 
@@ -251,7 +251,7 @@ AND se registra el evento en audit log
 
 #### HU-01-08 · Cierre de sesion
 
-**Prioridad:** Must · **SP:** 1 · **Sprint:** S1 · **Dependencias:** HU-01-02 · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 1 · **Sprint:** S1 · **Dependencias:** HU-01-02
 
 Como **Usuario**, quiero **cerrar mi sesion de forma segura**, para **proteger mi cuenta cuando termino de usar el sistema**.
 
@@ -267,7 +267,7 @@ AND es redirigido a la pantalla de login
 
 #### HU-01-09 · Audit log de acciones criticas
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-01-04 · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-01-04
 
 Como **Administrador**, quiero **ver un registro inmutable de todas las acciones criticas en mi tenant**, para **auditar quien hizo que y cumplir Ley 29733 PE**.
 
@@ -283,7 +283,7 @@ AND no es editable por nadie (incluido el admin)
 
 #### HU-01-10 · Configuracion de parametros del local
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** HU-01-01 · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** HU-01-01
 
 Como **Administrador**, quiero **configurar moneda, IGV, aforo, horarios y datos fiscales del restaurante**, para **adaptar la plataforma a la realidad operativa de mi negocio**.
 
@@ -302,7 +302,7 @@ _Insumos, unidades, categorias, proveedores, recetas estandarizadas (BOM), versi
 
 #### HU-02-01 · CRUD de insumos
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-01-04 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-01-04
 
 Como **Gerente**, quiero **crear, editar, eliminar y listar mis insumos (productos)**, para **mantener actualizado el catalogo base del restaurante**.
 
@@ -318,7 +318,7 @@ AND soft delete preserva referencias historicas
 
 #### HU-02-02 · Carga masiva de insumos via Excel
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-02-01 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-02-01
 
 Como **Gerente**, quiero **importar mi catalogo de insumos desde Excel/CSV**, para **no registrar uno por uno cuando son cientos**.
 
@@ -335,7 +335,7 @@ AND la operacion es idempotente (rerunnable sin duplicar)
 
 #### HU-02-03 · Gestion de unidades de medida con conversion
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** —
 
 Como **Gerente**, quiero **definir unidades (kg, g, l, ml, unidad, porcion) y sus factores de conversion**, para **tener flexibilidad para comprar en kg pero usar en gramos**.
 
@@ -350,7 +350,7 @@ AND el sistema rechaza conversiones entre familias incompatibles (kg a litros)
 
 #### HU-02-04 · Gestion de categorias jerarquicas
 
-**Prioridad:** Should · **SP:** 2 · **Sprint:** S1 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 2 · **Sprint:** S1 · **Dependencias:** —
 
 Como **Gerente**, quiero **organizar mis insumos y platos en categorias y sub-categorias**, para **tener navegacion clara y reportes agrupados**.
 
@@ -366,7 +366,7 @@ AND no se permite eliminar categoria con productos asociados
 
 #### HU-02-05 · CRUD de proveedores
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** HU-01-04 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S1 · **Dependencias:** HU-01-04
 
 Como **Gerente**, quiero **gestionar mis proveedores con RUC, contacto, terminos de pago y lead time**, para **tener registro completo y poder generar OCs**.
 
@@ -382,7 +382,7 @@ AND no se elimina si tiene OCs historicas (solo se desactiva)
 
 #### HU-02-06 · Asociar productos con proveedores
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-02-01,HU-02-05 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-02-01,HU-02-05
 
 Como **Gerente**, quiero **vincular cada insumo con sus proveedores frecuentes y ultimo precio de compra**, para **acelerar la creacion de OCs y comparar precios**.
 
@@ -397,7 +397,7 @@ AND se actualiza last_purchase_price automaticamente al recepcionar OC
 
 #### HU-02-07 · Crear receta estandarizada (BOM)
 
-**Prioridad:** Must · **SP:** 8 · **Sprint:** S2 · **Dependencias:** HU-02-01,HU-02-03 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 8 · **Sprint:** S2 · **Dependencias:** HU-02-01,HU-02-03
 
 Como **Gerente**, quiero **crear receta de un plato con sus ingredientes, cantidades y mermas**, para **estandarizar la preparacion y calcular costo real**.
 
@@ -413,7 +413,7 @@ AND el waste_factor se aplica como multiplicador sobre la cantidad
 
 #### HU-02-08 · Soportar sub-recetas anidadas
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-02-07 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-02-07
 
 Como **Gerente**, quiero **usar una receta como ingrediente de otra (ej: salsa criolla en lomo saltado)**, para **modelar correctamente preparaciones intermedias**.
 
@@ -429,7 +429,7 @@ AND la profundidad maxima es 5 niveles
 
 #### HU-02-09 · Versionado de recetas
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-02-07 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-02-07
 
 Como **Gerente**, quiero **mantener historico de cambios en mis recetas con su costo al momento**, para **auditar cambios y costear ventas pasadas correctamente**.
 
@@ -445,7 +445,7 @@ AND el numero de version se incrementa
 
 #### HU-02-10 · Crear plato del menu
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-02-07 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-02-07
 
 Como **Gerente**, quiero **crear plato vendible asociado a una receta con precio de venta**, para **mostrarlo en la carta y poder venderlo en POS**.
 
@@ -461,7 +461,7 @@ AND si margen < 25% se muestra alerta
 
 #### HU-02-11 · Gestion de modificadores
 
-**Prioridad:** Should · **SP:** 2 · **Sprint:** S3 · **Dependencias:** HU-02-10 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 2 · **Sprint:** S3 · **Dependencias:** HU-02-10
 
 Como **Gerente**, quiero **definir modificadores opcionales (extra queso, sin cebolla, picante) con su delta de precio**, para **personalizar pedidos sin crear platos duplicados**.
 
@@ -477,7 +477,7 @@ AND los obligatorios deben seleccionarse antes de enviar a cocina
 
 #### HU-02-12 · Gestion de categorias del menu
 
-**Prioridad:** Should · **SP:** 2 · **Sprint:** S2 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 2 · **Sprint:** S2 · **Dependencias:** —
 
 Como **Gerente**, quiero **organizar la carta en categorias (entradas, principales, postres, bebidas)**, para **navegacion intuitiva en POS y app del cliente**.
 
@@ -493,7 +493,7 @@ AND categorias inactivas no aparecen en POS pero se conservan
 
 #### HU-02-13 · Disponibilidad por horario
 
-**Prioridad:** Could · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-02-10 · **iE_ID:** iE3.1
+**Prioridad:** Could · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-02-10
 
 Como **Gerente**, quiero **activar/desactivar platos por horario o por dia**, para **manejar carta de almuerzo vs cena, o platos solo de fin de semana**.
 
@@ -510,7 +510,7 @@ AND el sistema usa la zona horaria del tenant
 
 > 🔲 **DIFERIDO (2026-06-15):** requiere **object storage** (Cloudflare R2) para subir/redimensionar/servir la imagen vía CDN. La columna `menu_items.image_url` ya existe (PR #17); se retoma al integrar R2. Estado en `specs/TRACEABILITY.md`.
 
-**Prioridad:** Should · **SP:** 2 · **Sprint:** S3 · **Dependencias:** HU-02-10 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 2 · **Sprint:** S3 · **Dependencias:** HU-02-10
 
 Como **Gerente**, quiero **subir foto de cada plato del menu**, para **mejorar la experiencia visual en POS y carta del cliente**.
 
@@ -530,7 +530,7 @@ _Mapa de mesas con estado real-time, toma de orden mobile-first, envio de comand
 
 #### HU-03-01 · Configurar zonas y mesas
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** —
 
 Como **Gerente**, quiero **definir zonas (terraza, salon, barra) y mesas con codigo y capacidad**, para **reflejar el layout fisico del restaurante en el sistema**.
 
@@ -546,7 +546,7 @@ AND se pueden mover mesas entre zonas via drag-and-drop
 
 #### HU-03-02 · Vista mapa de mesas con estado real-time
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-03-01 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-03-01
 
 Como **Mesero**, quiero **ver el estado de todas las mesas en tiempo real (libre, ocupada, cobrando, limpieza)**, para **saber que mesa atender sin caminar al salon**.
 
@@ -562,7 +562,7 @@ AND el estado se sincroniza entre todos los dispositivos conectados
 
 #### HU-03-03 · Abrir mesa
 
-**Prioridad:** Must · **SP:** 2 · **Sprint:** S2 · **Dependencias:** HU-03-02 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 2 · **Sprint:** S2 · **Dependencias:** HU-03-02
 
 Como **Mesero**, quiero **abrir una mesa y asignarme como atendedor**, para **iniciar el flujo de toma de orden**.
 
@@ -578,7 +578,7 @@ AND se persiste idempotency_key para evitar duplicados
 
 #### HU-03-04 · Tomar orden
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-03-03 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-03-03
 
 Como **Mesero**, quiero **agregar platos del menu a la orden con cantidad e instrucciones especiales**, para **registrar lo que pide el cliente**.
 
@@ -594,7 +594,7 @@ AND el numero de comensales puede ajustarse
 
 #### HU-03-05 · Aplicar modificadores
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-03-04,HU-02-11 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-03-04,HU-02-11
 
 Como **Mesero**, quiero **aplicar modificadores (extra queso, sin cebolla) al item de la orden**, para **personalizar segun preferencia del cliente**.
 
@@ -610,7 +610,7 @@ AND quedan persistidos en JSONB del order_item
 
 #### HU-03-06 · Enviar comanda a cocina
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-03-04 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-03-04
 
 Como **Mesero**, quiero **enviar la orden a cocina con un solo click**, para **que cocina vea inmediatamente lo que debe preparar**.
 
@@ -627,7 +627,7 @@ AND el estado de la orden a SENT_TO_KITCHEN
 
 #### HU-03-07 · Vista KDS por estacion
 
-**Prioridad:** Must · **SP:** 8 · **Sprint:** S2 · **Dependencias:** HU-03-06 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 8 · **Sprint:** S2 · **Dependencias:** HU-03-06
 
 Como **Cocinero**, quiero **ver en pantalla los items que mi estacion debe preparar, ordenados por tiempo**, para **tener clara la cola de trabajo sin papeles**.
 
@@ -643,7 +643,7 @@ AND items con espera > 10 min se marcan en rojo
 
 #### HU-03-08 · Marcar item en preparacion
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-03-07 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-03-07
 
 Como **Cocinero**, quiero **marcar un item como "en preparacion" desde KDS**, para **indicar al sistema y al mesero que ya estoy cocinando**.
 
@@ -659,7 +659,7 @@ AND se notifica al mesero via WebSocket
 
 #### HU-03-09 · Marcar item listo
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-03-08 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-03-08
 
 Como **Cocinero**, quiero **marcar un item como "listo" para que el mesero lo recoja**, para **comunicar sin gritar que el plato esta listo**.
 
@@ -675,7 +675,7 @@ AND queda en cola visual de "para servir"
 
 #### HU-03-10 · Marcar item servido
 
-**Prioridad:** Should · **SP:** 2 · **Sprint:** S3 · **Dependencias:** HU-03-09 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 2 · **Sprint:** S3 · **Dependencias:** HU-03-09
 
 Como **Mesero**, quiero **confirmar que entregue el plato al cliente**, para **cerrar el ciclo del item y disparar conteo de tiempo de servicio**.
 
@@ -691,7 +691,7 @@ AND el dato alimenta KPIs de calidad de servicio
 
 #### HU-03-11 · Anular orden con razon
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-03-04 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-03-04
 
 Como **Mesero**, quiero **anular una orden completa con un motivo**, para **manejar errores o cambios de pedido del cliente**.
 
@@ -708,7 +708,7 @@ AND si tenia items en cocina, se notifica a cocina
 
 #### HU-03-12 · Solicitar cuenta
 
-**Prioridad:** Should · **SP:** 2 · **Sprint:** S3 · **Dependencias:** HU-03-04 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 2 · **Sprint:** S3 · **Dependencias:** HU-03-04
 
 Como **Mesero**, quiero **marcar mesa como "solicitando cuenta"**, para **avisar al cajero que el cliente quiere pagar**.
 
@@ -728,7 +728,7 @@ _Pre-cuenta, cuenta final, division por comensal, pagos en efectivo y electronic
 
 #### HU-04-01 · Generar pre-cuenta
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-03-04 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-03-04
 
 Como **Cajero**, quiero **generar la pre-cuenta de una mesa con totales calculados**, para **mostrar al cliente lo que debe antes de cobrar**.
 
@@ -744,7 +744,7 @@ AND el ticket queda en estado DRAFT
 
 #### HU-04-02 · Generar cuenta final
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S3 · **Dependencias:** HU-04-01 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S3 · **Dependencias:** HU-04-01
 
 Como **Cajero**, quiero **convertir la pre-cuenta en cuenta final con tipo de documento**, para **emitir el comprobante para cobrar**.
 
@@ -760,7 +760,7 @@ AND el ticket queda listo para cobrar
 
 #### HU-04-03 · Division de cuenta por comensal
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S3 · **Dependencias:** HU-04-02 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S3 · **Dependencias:** HU-04-02
 
 Como **Cajero**, quiero **dividir una cuenta en partes para cobrar a varios clientes**, para **manejar el caso de "cada quien paga lo suyo"**.
 
@@ -776,7 +776,7 @@ AND cada ticket puede tener tipo de documento distinto
 
 #### HU-04-04 · Registrar pago en efectivo
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-04-02 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-04-02
 
 Como **Cajero**, quiero **registrar pago en efectivo con calculo de vuelto**, para **cobrar y entregar correctamente el cambio**.
 
@@ -792,7 +792,7 @@ AND el ticket pasa a PAID
 
 #### HU-04-05 · Registrar pago electronico (Yape, Plin, tarjeta)
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-04-02 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-04-02
 
 Como **Cajero**, quiero **registrar pago electronico con referencia (numero de operacion)**, para **llevar control de cobros digitales para conciliacion**.
 
@@ -808,7 +808,7 @@ AND el ticket pasa a PAID
 
 #### HU-04-06 · Pago mixto
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-04-04,HU-04-05 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-04-04,HU-04-05
 
 Como **Cajero**, quiero **combinar varios metodos en un mismo ticket (efectivo + Yape)**, para **manejar el caso comun de pagos partidos**.
 
@@ -824,7 +824,7 @@ AND el ticket pasa a PAID solo cuando se cubre el total
 
 #### HU-04-07 · Anular ticket
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-04-04 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-04-04
 
 Como **Cajero**, quiero **anular un ticket pagado por error con razon**, para **corregir errores de cobro**.
 
@@ -841,7 +841,7 @@ AND se registra en audit log
 
 #### HU-04-08 · Cierre Z del dia
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-04-04,HU-04-05 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-04-04,HU-04-05
 
 Como **Cajero**, quiero **generar el cierre Z del turno con totales por metodo de pago**, para **cuadrar caja al final del dia**.
 
@@ -861,7 +861,7 @@ _Kardex event-sourced en tiempo real, ordenes de compra, recepcion parcial/total
 
 #### HU-05-01 · Ver stock actual (kardex)
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-02-01 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-02-01
 
 Como **Gerente**, quiero **ver el stock actual de cada insumo con su valor monetario**, para **conocer cuanto tengo y cuanto vale mi inventario**.
 
@@ -877,7 +877,7 @@ AND items con on_hand_qty < alert_min_stock se destacan en rojo
 
 #### HU-05-02 · Registrar entrada manual de stock
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-05-01 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-05-01
 
 Como **Gerente**, quiero **registrar entrada manual de un insumo (compra al contado, regalo, ajuste)**, para **reflejar entradas no asociadas a OC**.
 
@@ -893,7 +893,7 @@ AND se recalcula avg_cost (FIFO o promedio)
 
 #### HU-05-03 · Registrar salida manual
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-05-01 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-05-01
 
 Como **Gerente**, quiero **registrar salida manual no asociada a venta (consumo interno, regalo)**, para **reflejar todas las salidas para no descuadrar el kardex**.
 
@@ -909,7 +909,7 @@ AND no se permite si on_hand_qty quedaria negativo
 
 #### HU-05-04 · Crear orden de compra
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S3 · **Dependencias:** HU-02-05 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S3 · **Dependencias:** HU-02-05
 
 Como **Gerente**, quiero **crear orden de compra a un proveedor con varios insumos**, para **formalizar compras y dejar trazabilidad**.
 
@@ -925,7 +925,7 @@ AND puede editarse antes de enviar
 
 #### HU-05-05 · Enviar OC al proveedor
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-05-04 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-05-04
 
 Como **Gerente**, quiero **enviar la orden de compra al proveedor por email**, para **comunicar formalmente la compra**.
 
@@ -941,7 +941,7 @@ AND se registra fecha de envio
 
 #### HU-05-06 · Recepcionar OC (parcial o total)
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S3 · **Dependencias:** HU-05-05 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S3 · **Dependencias:** HU-05-05
 
 Como **Gerente**, quiero **recepcionar una OC indicando cantidades realmente recibidas**, para **manejar entregas parciales**.
 
@@ -958,7 +958,7 @@ AND se actualiza last_purchase_price
 
 #### HU-05-07 · Cancelar OC
 
-**Prioridad:** Could · **SP:** 2 · **Sprint:** S4 · **Dependencias:** HU-05-04 · **iE_ID:** iE3.1
+**Prioridad:** Could · **SP:** 2 · **Sprint:** S4 · **Dependencias:** HU-05-04
 
 Como **Gerente**, quiero **cancelar una OC enviada que ya no necesito**, para **manejar cambios de plan**.
 
@@ -974,7 +974,7 @@ AND queda en historico para auditoria
 
 #### HU-05-08 · Registrar merma con razon
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-05-01 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-05-01
 
 Como **Gerente**, quiero **registrar una merma indicando producto, cantidad, motivo y costo**, para **llevar control de perdidas**.
 
@@ -990,7 +990,7 @@ AND se descuenta de InventorySnapshot
 
 #### HU-05-09 · Ver historico de mermas
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-05-08 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-05-08
 
 Como **Gerente**, quiero **ver historico de mermas con filtros y graficos**, para **identificar patrones y reducir desperdicios**.
 
@@ -1007,7 +1007,7 @@ AND ve total perdido en S/
 
 #### HU-05-10 · Alertas de stock bajo
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-05-01 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-05-01
 
 Como **Gerente**, quiero **recibir alerta cuando un producto baja del minimo**, para **reaccionar antes del quiebre de stock**.
 
@@ -1023,7 +1023,7 @@ AND si el gerente tiene email habilitado, recibe correo
 
 #### HU-05-11 · Detectar anomalias de mermas con IA
 
-**Prioridad:** Could · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-05-08,HU-08-01 · **iE_ID:** iE3.1
+**Prioridad:** Could · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-05-08,HU-08-01
 
 Como **Gerente**, quiero **recibir alerta cuando el agente IA detecta merma anomala (ej: pico inusual)**, para **identificar posibles robos o errores sistemicos**.
 
@@ -1043,7 +1043,7 @@ _Calculo dinamico de costo por plato con BOM recursivo, costos indirectos (CIF) 
 
 #### HU-06-01 · Calculo dinamico de costo por plato
 
-**Prioridad:** Must · **SP:** 8 · **Sprint:** S3 · **Dependencias:** HU-02-07 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 8 · **Sprint:** S3 · **Dependencias:** HU-02-07
 
 Como **Gerente**, quiero **ver el costo real de cada plato en tiempo real**, para **saber si gano dinero con cada venta**.
 
@@ -1059,7 +1059,7 @@ AND veo desglose por componente
 
 #### HU-06-02 · Gestion de costos indirectos (CIF) mensuales
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S3 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S3 · **Dependencias:** —
 
 Como **Gerente**, quiero **registrar mis costos indirectos del mes (luz, gas, sueldos, alquiler)**, para **tener vision real de costos totales, no solo ingredientes**.
 
@@ -1074,7 +1074,7 @@ AND categorias: utilities, payroll, rent, marketing, other
 
 #### HU-06-03 · Distribucion prorrateada de CIF
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-06-02 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-06-02
 
 Como **Gerente**, quiero **distribuir mis CIF entre platos segun base elegida (% ventas, horas, fijo)**, para **asignar costos indirectos correctamente a cada plato**.
 
@@ -1090,7 +1090,7 @@ AND el cost_period queda con cierre
 
 #### HU-06-04 · Calculo de margen unitario por plato
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-06-01 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S3 · **Dependencias:** HU-06-01
 
 Como **Gerente**, quiero **ver margen unitario y porcentual de cada plato**, para **identificar platos rentables y los que pierden dinero**.
 
@@ -1106,7 +1106,7 @@ AND si margen < 25% se destaca con alerta visual
 
 #### HU-06-05 · Sugerencia de precio por margen objetivo
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-06-04,HU-09-01 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-06-04,HU-09-01
 
 Como **Gerente**, quiero **recibir sugerencia de precio para alcanzar mi margen objetivo**, para **tomar decisiones de pricing basadas en datos**.
 
@@ -1122,7 +1122,7 @@ AND alerta si nuevo precio supera +20% (perdida de demanda)
 
 #### HU-06-06 · Cierre de periodo mensual
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-06-03 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-06-03
 
 Como **Gerente**, quiero **cerrar el periodo mensual de costeo**, para **tener cifras finales y poder generar reportes consistentes**.
 
@@ -1139,7 +1139,7 @@ AND queda disponible para reportes y comparativos
 
 #### HU-06-07 · Comparativo Costo Real vs Costo Teorico
 
-**Prioridad:** Could · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-06-01,HU-05-01 · **iE_ID:** iE3.1
+**Prioridad:** Could · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-06-01,HU-05-01
 
 Como **Gerente**, quiero **comparar costo teorico (BOM) vs costo real (consumo de inventario)**, para **detectar desviaciones operativas**.
 
@@ -1159,7 +1159,7 @@ _Dashboards configurables por rol, 9 reportes preconfigurados (ventas, food cost
 
 #### HU-07-01 · Dashboard de admin
 
-**Prioridad:** Must · **SP:** 8 · **Sprint:** S4 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 8 · **Sprint:** S4 · **Dependencias:** —
 
 Como **Administrador**, quiero **ver dashboard ejecutivo con KPIs financieros y operativos**, para **tener vista completa del negocio en una sola pantalla**.
 
@@ -1175,7 +1175,7 @@ AND datos en tiempo real (refresh < 30s)
 
 #### HU-07-02 · Dashboard de gerente (operativo)
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** —
 
 Como **Gerente**, quiero **ver dashboard operativo con foco en hoy**, para **tomar decisiones rapidas durante el turno**.
 
@@ -1190,7 +1190,7 @@ AND datos en streaming (WebSocket)
 
 #### HU-07-03 · Dashboard de cajero (caja del dia)
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** —
 
 Como **Cajero**, quiero **ver mi dashboard del turno con totales por metodo de pago**, para **cuadrar caja durante el dia y al cierre**.
 
@@ -1205,7 +1205,7 @@ AND el detalle se actualiza tras cada cobro
 
 #### HU-07-04 · Reporte de ventas
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** —
 
 Como **Gerente**, quiero **generar reporte de ventas con multiples filtros**, para **analizar performance comercial**.
 
@@ -1220,7 +1220,7 @@ AND se exporta a PDF/Excel/CSV
 
 #### HU-07-05 · Reporte de inventario
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-05-01 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-05-01
 
 Como **Gerente**, quiero **generar reporte de inventario con valoracion**, para **tomar decisiones de compra y auditar stock**.
 
@@ -1236,7 +1236,7 @@ AND puede exportar a Excel
 
 #### HU-07-06 · Reporte de food cost
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-06-01 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-06-01
 
 Como **Gerente**, quiero **generar reporte de food cost % por plato y categoria**, para **identificar oportunidades de optimizacion**.
 
@@ -1252,7 +1252,7 @@ AND comparativo con periodos anteriores
 
 #### HU-07-07 · Reporte de mermas
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-05-09 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-05-09
 
 Como **Gerente**, quiero **reporte detallado de mermas con tendencias**, para **reducir perdidas**.
 
@@ -1267,7 +1267,7 @@ AND identifica anomalias detectadas por IA
 
 #### HU-07-08 · Analisis Pareto de platos
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** —
 
 Como **Gerente**, quiero **ver el 80/20 de mis platos (cuales generan el 80% del revenue)**, para **enfocar esfuerzos en lo que genera valor**.
 
@@ -1283,7 +1283,7 @@ AND identifico Stars, Plowhorses, Puzzles, Dogs (Menu Engineering)
 
 #### HU-07-09 · Cierre Z (cierre del dia)
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-04-08 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-04-08
 
 Como **Cajero**, quiero **generar cierre Z del dia con totales operativos**, para **cumplir con regulaciones y auditoria**.
 
@@ -1299,9 +1299,9 @@ AND queda inmutable
 
 #### HU-07-10 · Exportacion PDF/Excel/CSV
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-07-04 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-07-04
 
-Como **Gerente**, quiero **exportar cualquier reporte en formato PDF, Excel o CSV**, para **compartir con contador, asesor o jurado**.
+Como **Gerente**, quiero **exportar cualquier reporte en formato PDF, Excel o CSV**, para **compartir los resultados con contabilidad y con los responsables del restaurante**.
 
 **Criterios de aceptación (Gherkin):**
 
@@ -1319,7 +1319,7 @@ _Pipeline TimesFM 2.5 + XReg con covariates peruanos (16 feriados, clima, evento
 
 #### HU-08-01 · Configurar parametros de forecasting
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** — · **iE_ID:** iE4.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** —
 
 Como **Gerente**, quiero **configurar el horizonte y covariates del forecasting**, para **adaptar el modelo a mi realidad operativa**.
 
@@ -1335,7 +1335,7 @@ AND existe configuracion default razonable
 
 #### HU-08-02 · Ejecutar forecast manual
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-08-01 · **iE_ID:** iE4.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-08-01
 
 Como **Gerente**, quiero **ejecutar un forecast on-demand desde la UI**, para **probar el sistema o regenerar despues de cambios**.
 
@@ -1352,7 +1352,7 @@ AND al terminar se notifica y se actualizan resultados
 
 #### HU-08-03 · Ejecutar forecast automatico semanal
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-08-02 · **iE_ID:** iE4.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-08-02
 
 Como **Sistema**, quiero **ejecutar forecast automatico cada lunes**, para **mantener pronosticos siempre vigentes sin intervencion manual**.
 
@@ -1369,7 +1369,7 @@ AND se notifica al gerente cuando esta listo
 
 #### HU-08-04 · Ver predicciones por plato
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-08-02 · **iE_ID:** iE4.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-08-02
 
 Como **Gerente**, quiero **ver predicciones de venta diaria por plato con quantiles**, para **planificar produccion sin sobrestock ni quiebres**.
 
@@ -1385,7 +1385,7 @@ AND puede filtrar por categoria, fecha o plato
 
 #### HU-08-05 · Comparar prediccion vs realidad
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-08-04 · **iE_ID:** iE4.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-08-04
 
 Como **Gerente**, quiero **comparar lo predicho con lo realmente vendido**, para **validar la calidad del modelo y ganar confianza**.
 
@@ -1401,7 +1401,7 @@ AND ve si el real cae dentro del intervalo q10-q90
 
 #### HU-08-06 · Sugerencias de compra basadas en forecast
 
-**Prioridad:** Should · **SP:** 8 · **Sprint:** S5 · **Dependencias:** HU-08-04,HU-05-01 · **iE_ID:** iE4.1
+**Prioridad:** Should · **SP:** 8 · **Sprint:** S5 · **Dependencias:** HU-08-04,HU-05-01
 
 Como **Gerente**, quiero **recibir sugerencias automaticas de compra basadas en demanda predicha**, para **optimizar compras y bajar mermas de perecibles**.
 
@@ -1417,7 +1417,7 @@ AND si aprueba se crea PurchaseOrder en DRAFT
 
 #### HU-08-07 · Variables exogenas peruanas
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-08-02 · **iE_ID:** iE4.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S4 · **Dependencias:** HU-08-02
 
 Como **Sistema**, quiero **incluir feriados peruanos, clima Lima y eventos especiales como covariates**, para **mejorar precision del forecasting con contexto local**.
 
@@ -1433,9 +1433,9 @@ AND el MAPE mejora vs version sin covariates
 
 #### HU-08-08 · Evaluacion del modelo (MAPE, sMAPE)
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-08-05 · **iE_ID:** iE4.1
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-08-05
 
-Como **Sistema**, quiero **evaluar precision del forecasting comparando vs baseline**, para **demostrar valor cuantitativo del modelo (criterio de tesis)**.
+Como **Sistema**, quiero **evaluar precision del forecasting comparando vs baseline**, para **medir cuánto mejora el pronóstico frente a la referencia estacional**.
 
 **Criterios de aceptación (Gherkin):**
 
@@ -1453,9 +1453,9 @@ _Conversacion en lenguaje natural sobre datos del restaurante. SQL generado con 
 
 #### HU-09-01 · Conversacion con IA en lenguaje natural
 
-**Prioridad:** Must · **SP:** 13 · **Sprint:** S5 · **Dependencias:** — · **iE_ID:** iE4.2
+**Prioridad:** Must · **SP:** 13 · **Sprint:** S5 · **Dependencias:** —
 
-Como **Gerente**, quiero **hacer preguntas en español sobre mis datos y recibir respuesta**, para **obtener insights sin saber SQL ni esperar al asesor**.
+Como **Gerente**, quiero **hacer preguntas en español sobre mis datos y recibir respuesta**, para **tomar decisiones sin depender de una consulta manual de datos**.
 
 **Criterios de aceptación (Gherkin):**
 
@@ -1473,7 +1473,7 @@ AND latencia total < 5s para queries simples
 
 #### HU-09-02 · Visualizar SQL generado y citaciones
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S5 · **Dependencias:** HU-09-01 · **iE_ID:** iE4.2
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S5 · **Dependencias:** HU-09-01
 
 Como **Gerente**, quiero **ver el SQL que el agente genero y las tablas que uso**, para **verificar que la respuesta sea correcta**.
 
@@ -1490,7 +1490,7 @@ AND puede copiar el SQL
 
 #### HU-09-03 · Historial de conversaciones
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S5 · **Dependencias:** HU-09-01 · **iE_ID:** iE4.2
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S5 · **Dependencias:** HU-09-01
 
 Como **Gerente**, quiero **ver historial de mis conversaciones con la IA**, para **retomar consultas pasadas**.
 
@@ -1506,7 +1506,7 @@ AND puede archivar o borrar conversaciones
 
 #### HU-09-04 · Feedback de respuestas
 
-**Prioridad:** Could · **SP:** 2 · **Sprint:** S5 · **Dependencias:** HU-09-01 · **iE_ID:** iE4.2
+**Prioridad:** Could · **SP:** 2 · **Sprint:** S5 · **Dependencias:** HU-09-01
 
 Como **Gerente**, quiero **calificar las respuestas de la IA con thumbs up/down**, para **mejorar la calidad del agente con mi retroalimentacion**.
 
@@ -1522,7 +1522,7 @@ AND si es negativo se marca para revision en LangSmith
 
 #### HU-09-05 · Streaming de respuestas en tiempo real
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-09-01 · **iE_ID:** iE4.2
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S5 · **Dependencias:** HU-09-01
 
 Como **Gerente**, quiero **ver la respuesta del agente generandose en tiempo real (token por token)**, para **sentir respuesta inmediata como ChatGPT**.
 
@@ -1538,7 +1538,7 @@ AND si hay error en mitad del stream se muestra mensaje claro
 
 #### HU-09-06 · Defense-in-depth de SQL
 
-**Prioridad:** Must · **SP:** 13 · **Sprint:** S5 · **Dependencias:** HU-09-01 · **iE_ID:** iE4.2
+**Prioridad:** Must · **SP:** 13 · **Sprint:** S5 · **Dependencias:** HU-09-01
 
 Como **Sistema**, quiero **validar todo SQL generado con 9 capas de defensa antes de ejecutar**, para **proteger los datos del tenant**.
 
@@ -1555,7 +1555,7 @@ AND se registra en audit log
 
 #### HU-09-07 · Sugerencias contextuales
 
-**Prioridad:** Could · **SP:** 3 · **Sprint:** S5 · **Dependencias:** HU-09-01 · **iE_ID:** iE4.2
+**Prioridad:** Could · **SP:** 3 · **Sprint:** S5 · **Dependencias:** HU-09-01
 
 Como **Gerente**, quiero **recibir sugerencias de preguntas relevantes**, para **descubrir capacidades del sistema**.
 
@@ -1575,7 +1575,7 @@ _Notificaciones in-app, email y push. Preferencias por usuario y canal. Alertas 
 
 #### HU-10-01 · Notificacion in-app
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** — · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S4 · **Dependencias:** —
 
 Como **Usuario**, quiero **ver notificaciones in-app con badge en la campana**, para **no perderme alertas importantes**.
 
@@ -1592,7 +1592,7 @@ AND cada notificacion tiene action button (deep-link)
 
 #### HU-10-02 · Notificacion por email
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-10-01 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-10-01
 
 Como **Usuario**, quiero **recibir email de notificaciones criticas**, para **enterarme aun cuando no estoy en la plataforma**.
 
@@ -1607,7 +1607,7 @@ AND si el usuario no abrio en in-app se reenvia despues de 1 hora
 
 #### HU-10-03 · Preferencias de notificacion
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-10-01 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S4 · **Dependencias:** HU-10-01
 
 Como **Usuario**, quiero **configurar que tipos de notificaciones quiero recibir y por que canal**, para **evitar spam y recibir solo lo importante**.
 
@@ -1623,7 +1623,7 @@ AND existe configuracion default por rol
 
 #### HU-10-04 · Alertas accionables de IA
 
-**Prioridad:** Should · **SP:** 3 · **Sprint:** S5 · **Dependencias:** HU-08-06,HU-05-11 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 3 · **Sprint:** S5 · **Dependencias:** HU-08-06,HU-05-11
 
 Como **Gerente**, quiero **recibir alertas de la IA con sugerencia de accion**, para **convertir insights en accion**.
 
@@ -1643,7 +1643,7 @@ _Wizard guiado de migracion idempotente desde TumiSoft/Odoo/CSV/Excel. Importaci
 
 #### HU-11-01 · Wizard de migracion guiado
 
-**Prioridad:** Should · **SP:** 8 · **Sprint:** S1 · **Dependencias:** HU-01-10 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 8 · **Sprint:** S1 · **Dependencias:** HU-01-10
 
 Como **Administrador**, quiero **tener un wizard paso a paso para migrar desde mi ERP actual**, para **onboarding rapido sin asistencia tecnica**.
 
@@ -1659,7 +1659,7 @@ AND el archivo original queda en R2 para auditoria
 
 #### HU-11-02 · Importar productos desde Excel/CSV
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-11-01,HU-02-02 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S1 · **Dependencias:** HU-11-01,HU-02-02
 
 Como **Administrador**, quiero **importar mi catalogo de productos en formato libre**, para **no registrar uno por uno**.
 
@@ -1677,7 +1677,7 @@ AND se muestra reporte detallado de errores
 
 #### HU-11-03 · Importar historico de ventas
 
-**Prioridad:** Should · **SP:** 8 · **Sprint:** S2 · **Dependencias:** HU-11-01 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 8 · **Sprint:** S2 · **Dependencias:** HU-11-01
 
 Como **Administrador**, quiero **importar ventas historicas para alimentar la IA**, para **tener forecast desde el dia 1 (cold-start)**.
 
@@ -1693,7 +1693,7 @@ AND si supera 12 meses se habilita forecasting con buena calidad
 
 #### HU-11-04 · Idempotencia de la importacion
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-11-02 · **iE_ID:** iE3.1
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S2 · **Dependencias:** HU-11-02
 
 Como **Administrador**, quiero **re-ejecutar la importacion sin duplicar datos**, para **corregir errores y volver a intentar sin riesgo**.
 
@@ -1709,7 +1709,7 @@ AND se reporta cuantos creados vs actualizados
 
 #### HU-11-05 · Validar e identificar errores antes de importar
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-11-02 · **iE_ID:** iE3.1
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S2 · **Dependencias:** HU-11-02
 
 Como **Administrador**, quiero **ver pre-validacion completa antes de confirmar la importacion**, para **evitar importar data corrupta**.
 
@@ -1729,7 +1729,7 @@ _CI/CD automatizado, health checks, logs estructurados, traces OpenTelemetry, me
 
 #### HU-12-01 · Despliegue automatizado CI/CD
 
-**Prioridad:** Must · **SP:** 8 · **Sprint:** S0 · **Dependencias:** — · **iE_ID:** iE3.3
+**Prioridad:** Must · **SP:** 8 · **Sprint:** S0 · **Dependencias:** —
 
 Como **DevOps**, quiero **tener pipeline CI/CD que despliegue automaticamente al hacer merge a main**, para **iterar rapido sin tareas manuales**.
 
@@ -1746,7 +1746,7 @@ AND si fallan se hace rollback automatico
 
 #### HU-12-02 · Health checks
 
-**Prioridad:** Must · **SP:** 2 · **Sprint:** S0 · **Dependencias:** — · **iE_ID:** iE3.3
+**Prioridad:** Must · **SP:** 2 · **Sprint:** S0 · **Dependencias:** —
 
 Como **DevOps**, quiero **health checks expuestos en /health para monitoreo**, para **detectar caidas antes que los usuarios**.
 
@@ -1761,7 +1761,7 @@ AND si algun componente falla, devuelve 503 con detalle
 
 #### HU-12-03 · Logs estructurados con correlacion
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S0 · **Dependencias:** — · **iE_ID:** iE3.3
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S0 · **Dependencias:** —
 
 Como **DevOps**, quiero **logs estructurados (JSON) con correlation_id por request**, para **debuggear problemas en produccion**.
 
@@ -1777,7 +1777,7 @@ AND se envian a Sentry/Logtail centralizado
 
 #### HU-12-04 · Metricas y traces (OpenTelemetry)
 
-**Prioridad:** Should · **SP:** 5 · **Sprint:** S0 · **Dependencias:** — · **iE_ID:** iE3.3
+**Prioridad:** Should · **SP:** 5 · **Sprint:** S0 · **Dependencias:** —
 
 Como **DevOps**, quiero **metricas de latencia, throughput y errores por endpoint**, para **detectar degradaciones tempranamente**.
 
@@ -1793,7 +1793,7 @@ AND alertas cuando p99 > 2s sostenido
 
 #### HU-12-05 · Backup automatico
 
-**Prioridad:** Must · **SP:** 3 · **Sprint:** S0 · **Dependencias:** — · **iE_ID:** iE3.3
+**Prioridad:** Must · **SP:** 3 · **Sprint:** S0 · **Dependencias:** —
 
 Como **DevOps**, quiero **backup diario automatico de PostgreSQL**, para **garantizar recuperacion ante desastre**.
 
@@ -1810,7 +1810,7 @@ AND el RTO < 4h, RPO < 24h
 
 #### HU-12-06 · Aislamiento multi-tenant verificado (RLS)
 
-**Prioridad:** Must · **SP:** 5 · **Sprint:** S0 · **Dependencias:** HU-01-01 · **iE_ID:** iE3.2
+**Prioridad:** Must · **SP:** 5 · **Sprint:** S0 · **Dependencias:** HU-01-01
 
 Como **DevOps**, quiero **test suite que verifica aislamiento RLS**, para **garantizar que ningun tenant ve datos de otro**.
 
