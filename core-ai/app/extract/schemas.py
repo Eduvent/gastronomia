@@ -1,7 +1,7 @@
 """Pydantic v2 schemas for POST /extract/document.
 
 These are the Pydantic mirror of the Zod schemas in:
-  team-backend/src/shared/ingestion/import-document.ts
+  backend/src/shared/ingestion/import-document.ts
 
 Both sides must stay in sync (same field names, same constraints).
 All monetary values are PEN (Peruvian sol).

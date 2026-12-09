@@ -142,7 +142,7 @@ export type DriverKind = z.infer<typeof driverKindSchema>;
  * en 12 días: +35% demanda proyectada"). `impact_pct` es el alza/baja
  * histórica promedio de ese evento vs. días equivalentes sin evento —
  * `null` cuando el historial enviado no tiene una ocurrencia previa (core-ai
- * NUNCA la adivina; ver `team-core-ai/README.md` §HU-08-07).
+ * NUNCA la adivina; ver `core-ai/README.md` §HU-08-07).
  */
 export const forecastDriverSchema = z.object({
   date: z.iso.date(),

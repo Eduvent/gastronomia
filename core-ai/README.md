@@ -1,10 +1,10 @@
 # GastronomIA · Servicio de inteligencia artificial
 
-El servicio calcula pronósticos de demanda por producto, genera consultas y respuestas para el chat del restaurante y extrae datos de documentos durante la configuración inicial. La [API de negocio](https://github.com/Eduvent/gastronomia-backend) coordina estas operaciones para la [aplicación web](https://github.com/Eduvent/gastronomia-frontend).
+El servicio calcula pronósticos de demanda por producto, genera consultas y respuestas para el chat del restaurante y extrae datos de documentos durante la configuración inicial. La [API de negocio](../backend/README.md) coordina estas operaciones para la [aplicación web](../frontend/README.md).
 
 ## Desarrollo local
 
-Con Python 3.12 y uv instalados, ejecuta estos comandos desde el repositorio.
+Con Python 3.12 y uv instalados, ejecuta estos comandos desde `core-ai/`.
 
 ```bash
 uv sync --extra dev

@@ -81,7 +81,7 @@ interface BeForecastInsightsData {
 
 /**
  * Accuracy point/metrics as emitted by `GET /forecasting/accuracy`
- * (`forecast-accuracy.ts` on team-backend) — already plain numbers, not
+ * (`forecast-accuracy.ts` on backend) — already plain numbers, not
  * Decimal strings, since these are computed metrics rather than DB money.
  */
 interface BeForecastAccuracyPoint {

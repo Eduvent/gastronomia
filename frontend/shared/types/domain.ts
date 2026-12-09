@@ -256,7 +256,7 @@ export interface ForecastShoppingItem extends ShoppingItem {
    * (F2a "S/ en riesgo"). Deliberately DISTINCT from `estimatedCost`
    * (`suggestedQty × unitCost`, the recommended purchase): the backend
    * currently sets `suggestedQty = shortfall` (see
-   * `shopping-suggestions.ts` on team-backend) so they read the same today,
+   * `shopping-suggestions.ts` on backend) so they read the same today,
    * but `suggestedQty` is documented to diverge once purchase-lot rounding
    * ships — `shortfallCost` must keep meaning "cost to cover the gap", not
    * "cost of the recommended purchase", regardless of future lot sizing.

@@ -55,7 +55,7 @@ const TRANSIENT_STATUSES = new Set([502, 503, 504]);
 // HU-08-07 (fase 2) · Toda corrida de negocio pide contexto exógeno (calendario
 // peruano + clima) a core-ai; el motor SIEMPRE se pide "auto" — core-ai decide
 // si "ml" aplica según la historia disponible (nunca se hardcodea "ml" acá, ver
-// `team-core-ai/README.md` §HU-08-07). No es configurable por el cliente: es una
+// `core-ai/README.md` §HU-08-07). No es configurable por el cliente: es una
 // decisión de negocio, no una preferencia del request.
 const USE_CONTEXT = true;
 const DEFAULT_ENGINE = 'auto';

@@ -4,7 +4,7 @@ This checklist links the GastronomIA demo across Vercel frontend, Render backend
 
 ## Quick path
 
-1. Confirm all provider projects/services exist and point at the intended PR3/base branch boundary.
+1. Confirm all provider projects/services exist and point at the intended branch of the GastronomIA monorepo.
 2. Configure provider environment names from the tables below without putting values on the command line.
 3. Dry-run or inspect provider state with read-only commands before any manual production deploy.
 4. Run `bun run deploy:check` from `backend/` with URLs supplied by secure local/provider environment.
@@ -15,8 +15,8 @@ This checklist links the GastronomIA demo across Vercel frontend, Render backend
 | Provider | Resource | Required confirmation |
 |---|---|---|
 | Vercel | Frontend project rooted at `frontend/` | Production env names exist and `NUXT_API_BASE` points to the Render backend origin. |
-| Render | Backend service | Service has database, Redis, core-ai URL, timeout, port, and JWT key names configured. |
-| Render | Core-ai service | Service has core-ai runtime names configured and binds to provider `PORT`. |
+| Render | Backend service rooted at `backend/` | Service has database, Redis, core-ai URL, timeout, port, and JWT key names configured. |
+| Render | Core-ai service rooted at `core-ai/` | Service has core-ai runtime names configured and binds to provider `PORT`. |
 | Supabase | Postgres project | Connection strings are stored only as Render environment values. |
 
 ## Environment-name matrix
@@ -33,12 +33,13 @@ This checklist links the GastronomIA demo across Vercel frontend, Render backend
 These examples are safe because they either avoid values or rely on interactive/provider-secret input. Do not paste secret values into shell history.
 
 ```bash
-# Vercel frontend inspection and env-name setup
-vercel deploy --dry --cwd frontend
-vercel env add NUXT_SESSION_PASSWORD production --cwd frontend
-vercel env add NUXT_DEMO_PASSWORD production --cwd frontend
-vercel env add NUXT_API_BASE production --cwd frontend
-vercel deploy --prod --cwd frontend
+# Vercel frontend project, from the monorepo root with Root Directory set to frontend
+vercel pull --environment=preview
+vercel build
+vercel env add NUXT_SESSION_PASSWORD production
+vercel env add NUXT_DEMO_PASSWORD production
+vercel env add NUXT_API_BASE production
+vercel deploy --prod
 
 # Render read-only inspection before manual provider action
 render services --output json

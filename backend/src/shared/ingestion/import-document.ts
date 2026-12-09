@@ -11,7 +11,7 @@ import { z } from 'zod';
  *   - price: 0 ≤ price ≤ 9 999 (absurd prices rejected at commit step).
  *   - estimatedCost ≥ 0 when present.
  *   - tenant_id ALWAYS from JWT claim — NEVER in these schemas.
- *   - Pydantic mirror: team-core-ai/app/extract/schemas.py.
+ *   - Pydantic mirror: core-ai/app/extract/schemas.py.
  */
 
 // ---------------------------------------------------------------------------
@@ -25,7 +25,7 @@ export const extractedMenuItemSchema = z.object({
   price: z.number().nonnegative(),
   // .nullish() = nullable().optional() — Python None serialises to JSON null,
   // so we accept both null and undefined to keep the schema in sync with the
-  // Pydantic mirror (team-core-ai/app/extract/schemas.py).
+  // Pydantic mirror (core-ai/app/extract/schemas.py).
   category: z.string().trim().min(1).max(100).nullish(),
   description: z.string().trim().min(1).max(500).nullish(),
 });

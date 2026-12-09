@@ -4,15 +4,7 @@ Esta API conecta los pedidos de salón y cocina con la caja, el inventario y los
 
 ## Desarrollo local
 
-Necesitas Docker con Compose y Bun. Para usar la configuración incluida, clona los tres componentes como carpetas hermanas. Si ya los tienes en `backend/`, `core-ai/` y `frontend/`, empieza en el segundo bloque.
-
-```bash
-git clone https://github.com/Eduvent/gastronomia-backend.git backend
-git clone https://github.com/Eduvent/gastronomia-core-ai.git core-ai
-git clone https://github.com/Eduvent/gastronomia-frontend.git frontend
-```
-
-Desde un clon nuevo, genera las claves de desarrollo. El generador crea el archivo local `.env`. Compose configura las conexiones entre los contenedores.
+Desde la raíz del monorepo, entra en `backend/`. Necesitas Bun y Docker Compose. En un clon nuevo el generador de claves crea el archivo local `.env`.
 
 ```bash
 cd backend
@@ -28,7 +20,7 @@ curl -fsS http://localhost:3001/api/health
 curl -fsS http://localhost:8000/health
 ```
 
-El backend usa NestJS con Fastify, Prisma 6, PostgreSQL y Redis. El contenedor aplica las migraciones al arrancar. Para configurar la interfaz y abrir la aplicación, sigue la [guía del frontend](https://github.com/Eduvent/gastronomia-frontend#desarrollo-local).
+El backend usa NestJS con Fastify, Prisma 6, PostgreSQL y Redis. El contenedor aplica las migraciones al arrancar. Para configurar la interfaz y abrir la aplicación, sigue la [guía del frontend](../frontend/README.md#desarrollo-local).
 
 ## Desarrollo y pruebas
 
@@ -39,7 +31,7 @@ El backend usa NestJS con Fastify, Prisma 6, PostgreSQL y Redis. El contenedor a
 | `bun run test:e2e` | Ejecutar las pruebas de integración contra una base local dedicada a pruebas |
 | `bun run start:dev` | Iniciar la API en el host con recarga automática |
 
-Para ejecutar la API o las pruebas de integración en el host, configura en `.env` las conexiones a PostgreSQL y Redis y la URL de `core-ai`. Las variables están en [la plantilla de configuración](.env.example).
+Para compilar o probar en el host, ejecuta primero `bunx prisma generate` desde `backend/`. Para ejecutar la API o las pruebas de integración en el host, configura en `.env` las conexiones a PostgreSQL y Redis y la URL de `core-ai`. Las variables están en [la plantilla de configuración](.env.example).
 
 ## Documentación del producto
 
@@ -47,6 +39,6 @@ Para ejecutar la API o las pruebas de integración en el host, configura en `.en
 - [Historias de usuario y criterios de aceptación](Product%20Backlog.md)
 - [Cobertura de funcionalidades y pruebas](specs/TRACEABILITY.md)
 - [Configuración de despliegue](docs/deploy-safe-demo.md)
-- [Servicio de pronóstico, chat y extracción](https://github.com/Eduvent/gastronomia-core-ai)
+- [Servicio de pronóstico, chat y extracción](../core-ai/README.md)
 
 El framework [NestJS](https://github.com/nestjs/nest/blob/master/LICENSE) se distribuye con licencia MIT.

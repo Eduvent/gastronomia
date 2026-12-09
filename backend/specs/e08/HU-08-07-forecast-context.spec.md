@@ -3,7 +3,7 @@
 **Módulo:** `forecasting` | **Sprint:** S4 | **MoSCoW:** MUST
 **Endpoints tocados:** `POST /api/forecasting/run` (plumbing interno, sin cambio de contrato de entrada), `GET /api/forecasting/predictions`, `GET /api/forecasting/shopping-suggestions?horizon=<n>` (campos nuevos), `GET /api/forecasting/insights` (**nuevo**)
 **CASL:** `read Report` (insights, predictions, shopping-suggestions) / `manage Report` (run) — staff → 403 en todos.
-**Fuente de verdad:** `team-core-ai/README.md` §"Exogenous context — HU-08-07" (contrato ya desplegado en `gastronomia-core-ai`, fase 1/3). Esta spec cubre la **fase 2/3**: NestJS activa el contexto y expone lo que core-ai ya calcula.
+**Fuente de verdad:** `core-ai/README.md` §"Exogenous context — HU-08-07" (contrato ya desplegado en `gastronomia-core-ai`, fase 1/3). Esta spec cubre la **fase 2/3**: NestJS activa el contexto y expone lo que core-ai ya calcula.
 
 ---
 

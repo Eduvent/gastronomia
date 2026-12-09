@@ -6,8 +6,8 @@ La interfaz usa Nuxt 4 y Vue 3. El navegador llama a `/api/**`. Los handlers de 
 
 ## Desarrollo local
 
-1. Arranca la API y sus servicios con la [guía del backend](https://github.com/Eduvent/gastronomia-backend#desarrollo-local).
-2. Desde este repositorio instala las dependencias y crea tu configuración local.
+1. Arranca la API y sus servicios con la [guía del backend](../backend/README.md#desarrollo-local).
+2. Desde `frontend/`, instala las dependencias y crea tu configuración local.
 
    ```bash
    npm ci
@@ -27,7 +27,7 @@ La interfaz usa Nuxt 4 y Vue 3. El navegador llama a `/api/**`. Los handlers de 
 | `npm run test:e2e` | Ejecutar las pruebas de Playwright |
 | `npm run test:visual` | Capturar las pantallas con la aplicación en marcha |
 
-El [catálogo de vistas](CATALOGO-VISTAS.md) describe las pantallas. La [guía del frontend](frontend_context.md) recoge los contratos de integración y las decisiones de diseño. El [servicio de IA](https://github.com/Eduvent/gastronomia-core-ai) atiende las peticiones de pronóstico y chat que le envía el backend.
+El [catálogo de vistas](CATALOGO-VISTAS.md) describe las pantallas. La [guía del frontend](frontend_context.md) recoge los contratos de integración y las decisiones de diseño. El [servicio de IA](../core-ai/README.md) atiende las peticiones de pronóstico y chat que le envía el backend.
 
 ## Deploy
 
@@ -45,14 +45,15 @@ Configure names only in code/docs. Add real values through the Vercel dashboard 
 
 ### Vercel quick path
 
-Run these from the composite workspace root after reviewing the Vercel project target. The commands name variables but never include their values inline.
+Run these from the monorepo root with the Vercel frontend project linked and its Root Directory set to `frontend`. The commands name variables but never include their values inline.
 
 ```bash
-vercel deploy --dry --cwd frontend
-vercel env add NUXT_SESSION_PASSWORD production --cwd frontend
-vercel env add NUXT_DEMO_PASSWORD production --cwd frontend
-vercel env add NUXT_API_BASE production --cwd frontend
-vercel deploy --prod --cwd frontend
+vercel pull --environment=preview
+vercel build
+vercel env add NUXT_SESSION_PASSWORD production
+vercel env add NUXT_DEMO_PASSWORD production
+vercel env add NUXT_API_BASE production
+vercel deploy --prod
 ```
 
 `NUXT_API_BASE` must point to the Render backend that exposes `/api/health` and the NestJS API. The frontend should continue calling local `/api/**` routes so the client does not need to know provider internals.

@@ -42,7 +42,7 @@ El backend es el **núcleo de valor y de riesgo**: concentra el aislamiento mult
 
 - Nuxt recibe las peticiones del navegador y su BFF de Nitro llama a NestJS.
 - NestJS realiza las operaciones de negocio y envía a FastAPI el histórico o el contexto necesario. Los contratos se publican en los routers de `core-ai`.
-- Los tres repositorios se clonan como carpetas hermanas. Las pruebas y los contratos de la API se encuentran en este repositorio. El [frontend](https://github.com/Eduvent/gastronomia-frontend) y el [servicio de IA](https://github.com/Eduvent/gastronomia-core-ai) se versionan por separado.
+- Las pruebas y los contratos de la API viven en `backend/`. El [frontend](../frontend/README.md) y el [servicio de IA](../core-ai/README.md) comparten el repositorio y tienen sus propios procesos de compilación y despliegue.
 
 ## 4. Multi-tenancy y seguridad (CRÍTICO — riesgo R4)
 
@@ -147,7 +147,7 @@ El soporte de varias sucursales bajo un mismo restaurante requiere definir cómo
 
 NestJS prepara el histórico de ventas y envía la serie a `POST /forecast/run`. El servicio Python devuelve las predicciones, los intervalos y, cuando hay datos suficientes, las métricas de validación. La comparación con una referencia estacional ayuda a decidir si el pronóstico sirve para planificar compras.
 
-El motor `auto` puede elegir LightGBM cuando se solicita contexto y existe suficiente histórico. También están disponibles StatsForecast y una referencia estacional explícita. Consulta la [tabla de motores y sus requisitos](https://github.com/Eduvent/gastronomia-core-ai#pluggable-engines).
+El motor `auto` puede elegir LightGBM cuando se solicita contexto y existe suficiente histórico. También están disponibles StatsForecast y una referencia estacional explícita. Consulta la [tabla de motores y sus requisitos](../core-ai/README.md#pluggable-engines).
 
 ### Chat y extracción
 

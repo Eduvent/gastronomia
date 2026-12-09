@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -18,16 +18,7 @@ import {
 const backendRoot = join(__dirname, '..', '..');
 
 function readFrontendReadme(): string {
-  const candidates = ['frontend', 'gastronomia-frontend', 'team-frontend'];
-  const path = candidates
-    .map((folder) => join(backendRoot, '..', folder, 'README.md'))
-    .find((file) => existsSync(file));
-  if (!path) {
-    throw new Error(
-      'Clona gastronomia-frontend junto al backend para comprobar el contrato de despliegue.',
-    );
-  }
-  return readFileSync(path, 'utf8');
+  return readFileSync(join(backendRoot, '..', 'frontend', 'README.md'), 'utf8');
 }
 
 describe('backend deploy environment contract', () => {
@@ -171,10 +162,9 @@ describe('PR3 deploy documentation contracts', () => {
   it('documents the Vercel frontend path and required production env names', () => {
     const readme = readFrontendReadme();
 
-    expect(readme).toContain('vercel deploy --dry --cwd frontend');
-    expect(readme).toContain(
-      'vercel env add NUXT_API_BASE production --cwd frontend',
-    );
+    expect(readme).toContain('Root Directory set to `frontend`');
+    expect(readme).toContain('vercel build');
+    expect(readme).toContain('vercel env add NUXT_API_BASE production');
     expect(readme).toContain('NUXT_API_BASE');
     expect(readme).toContain('Render backend');
     expect(readme).toContain('server/api/**');
@@ -215,7 +205,9 @@ describe('PR3 deploy documentation contracts', () => {
       expect(deployDoc).toContain(name);
     }
 
-    expect(deployDoc).toContain('vercel deploy --dry --cwd frontend');
+    expect(deployDoc).toContain('Backend service rooted at `backend/`');
+    expect(deployDoc).toContain('Core-ai service rooted at `core-ai/`');
+    expect(deployDoc).toContain('vercel build');
     expect(deployDoc).toContain('render services --output json');
     expect(deployDoc).toContain('bun run deploy:check');
     expect(deployDoc).toContain('<redacted>');

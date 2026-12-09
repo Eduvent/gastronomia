@@ -14,7 +14,7 @@ import {
  *
  * Why NOT ask the LLM to classify (either as a separate call or folded into
  * the same nl2sql prompt)?
- *   1. Scope constraint: this batch may NOT touch `team-core-ai`. core-ai's
+ *   1. Scope constraint: this batch may NOT touch `core-ai`. core-ai's
  *      only chat endpoints are `/chat/nl2sql` (translates NL → SQL against
  *      the REAL schema) and `/chat/answer` (narrates rows). Neither is a
  *      classifier, and repurposing `/chat/nl2sql` for classification would

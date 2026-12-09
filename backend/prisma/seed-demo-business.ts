@@ -1109,7 +1109,7 @@ async function main(): Promise<void> {
   //   DOCUMENTADO" debajo de la tabla, es una corrección deliberada, no un
   //   descuido.
   // - eventUplift/paydayUplift: fechas y nombres copiados TAL CUAL de
-  //   `team-core-ai/app/forecasting/features/calendar.py` (leído SOLO como
+  //   `core-ai/app/forecasting/features/calendar.py` (leído SOLO como
   //   referencia — este archivo no importa/ejecuta Python). Los feriados
   //   OFICIALES (`holidays.PE`) se excluyen a propósito: el propio docstring
   //   de `calendar.py` documenta que la mayoría no mueve específicamente la
@@ -1208,7 +1208,7 @@ async function main(): Promise<void> {
   type GastroEvent = { uplift: number; label: string };
 
   /** Calendario gastronómico curado de UN año — fechas/nombres copiados TAL
-   *  CUAL de `team-core-ai/app/forecasting/features/calendar.py::
+   *  CUAL de `core-ai/app/forecasting/features/calendar.py::
    *  _gastro_events_for_year` (referencia de solo lectura). Clave 'MM-DD'
    *  (el año se resuelve aparte, igual que el resto de este generador). */
   function gastroEventsForYear(year: number): Map<string, GastroEvent> {

@@ -14,7 +14,7 @@ import {
 /**
  * Raw `forecast.points[]` entry as emitted by the backend (core-ai contract,
  * snake_case — see `forecastPointSchema` in `src/shared/forecasting/forecast.ts`
- * on team-backend).
+ * on backend).
  */
 interface BeChatForecastPoint {
   target_date: string;
@@ -25,7 +25,7 @@ interface BeChatForecastPoint {
 
 /**
  * Raw `forecast` block as emitted by the backend (F2b / LOTE B3 — see
- * `chatForecastMetaSchema` in `src/shared/chat/chat.ts` on team-backend).
+ * `chatForecastMetaSchema` in `src/shared/chat/chat.ts` on backend).
  * Top-level keys are already camelCase; only the nested `points`/`drivers`
  * inherit core-ai's snake_case field names, so those need mapping.
  *

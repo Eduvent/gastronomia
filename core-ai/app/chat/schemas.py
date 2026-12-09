@@ -1,7 +1,7 @@
 """Pydantic v2 schemas for the chat / Text-to-SQL API.
 
 These are the Pydantic mirror of the Zod schemas in:
-  team-backend/src/shared/chat/chat.ts
+  backend/src/shared/chat/chat.ts
 
 Both sides must stay in sync (same field names, same constraints).
 """

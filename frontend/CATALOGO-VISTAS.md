@@ -2,7 +2,7 @@
 
 > **Objetivo:** documentar para qué sirve CADA vista y a qué **bounded context** (core) pertenece, alineando cada vista con lo que realmente ES. Base para mantener todo ordenado y razonar la app por dominio.
 > **Estado del repo:** rama `refactor/rutas-espanol` — rutas en español (excepciones en inglés: `pos`, `menu`). Build verde (✅ exit 0).
-> **Bounded contexts:** los mismos del backend (E01–E12, ver `team-backend/specs/TRACEABILITY.md`).
+> **Bounded contexts:** los mismos del backend (E01–E12, ver `backend/specs/TRACEABILITY.md`).
 > **Generado:** 2026-06-19 · leído de `frontend_context.md`, `README.md`, layouts, `use-app-nav.ts` y las 52 páginas.
 
 ## Convenciones de esta tabla
