@@ -1,0 +1,36 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Prototipo de referencia (implementado al 100% — vive solo en local)
+gastronomia-v2/
+
+# Capturas generadas por los scripts de auditoría visual (regenerables)
+tests/visual/shots/
+tests/visual/audit/
+
+# Playwright E2E outputs
+tests/e2e/.artifacts/
+playwright-report/
+test-results/
