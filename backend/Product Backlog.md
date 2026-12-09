@@ -4,7 +4,7 @@
 **Total:** 102 historias de usuario · 12 épicas  
 **Formato:** Como [rol] / Quiero [funcionalidad] / Para [valor]. Criterios de aceptación en Gherkin.
 
-> Prioridad: **Must** / **Should** / **Could** · SP = Story Points · Sprint = sprint asignado.
+> Las prioridades, estimaciones en puntos (SP) y asignaciones de sprint reflejan la planificación inicial. Las historias, dependencias y ejemplos siguen sirviendo de referencia para decidir qué necesita el restaurante.
 
 ---
 

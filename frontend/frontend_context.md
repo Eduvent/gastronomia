@@ -1,6 +1,6 @@
 # frontend_context.md — Contexto de desarrollo del Frontend GastronomIA
 
-La aplicación permite gestionar el servicio de un restaurante y consultar su rentabilidad. Esta guía recoge sus decisiones de interfaz y el historial de integración con la API.
+La aplicación permite gestionar el servicio de un restaurante y consultar su rentabilidad. Esta guía recoge las decisiones de interfaz. Las [decisiones de producto y arquitectura](../docs/decisiones.md) explican el motivo de los tres pilares y el estado de las propuestas de IA.
 
 ## 1. Qué es el producto
 
@@ -8,7 +8,7 @@ La aplicación permite gestionar el servicio de un restaurante y consultar su re
 
 **3 pilares funcionales:**
 1. **Forecasting de demanda** — el frontend grafica predicciones con bandas P10/P90.
-2. **Chat analítico Text-to-SQL** — el frontend consume streaming SSE.
+2. **Chat analítico** — la interfaz presenta respuestas, tablas y pronósticos de la API del restaurante.
 3. **Gestión BOM y costeo dinámico por plato** — CRUD de recetas, ingredientes, márgenes.
 
 **Usuarios (personas):**
@@ -21,7 +21,7 @@ La aplicación permite gestionar el servicio de un restaurante y consultar su re
 
 ---
 
-## 2. Stack frontend (DECIDIDO — no reevaluar)
+## 2. Tecnologías del frontend
 
 | Capa | Tecnología | Notas |
 |---|---|---|
@@ -29,16 +29,16 @@ La aplicación permite gestionar el servicio de un restaurante y consultar su re
 | Base | Vue 3.5+ Composition API | `<script setup>` siempre |
 | Tipado | TypeScript **estricto** | **PROHIBIDO `any`** |
 | Estilos | Tailwind CSS v4 + **Nuxt UI** | Dashboard template oficial; theme con variables CSS |
-| Gráficos | **vue-echarts** (Apache ECharts) | Forecast con bandas P10/P90, heatmaps, drill-down |
-| Tablas | TanStack Table v8 (Vue) | Headless |
-| Formularios | VeeValidate + **Zod v4** | Mismos schemas Zod que el backend (`packages/shared`) |
+| Gráficos | Componentes propios en SVG y CSS | Se eligieron para controlar el peso de descarga. ECharts fue la opción prevista inicialmente. |
+| Tablas | Componentes de Vue y Nuxt UI | TanStack Table figuraba en el diseño inicial. |
+| Formularios | UForm de Nuxt UI y Zod v4 | UForm valida con los esquemas Zod y evita añadir VeeValidate. |
 | Estado cliente | Pinia | Sesión, filtros de UI |
 | Estado servidor | @pinia/colada | Data fetching/cache (rol de TanStack Query) |
-| Auth | nuxt-auth-utils + Better-Auth | Ver §4 |
+| Autenticación | nuxt-auth-utils y NestJS | Nitro mantiene la sesión y llama a la API con el token de acceso. |
 | Iconos | @nuxt/icon (Iconify) | Incluido con Nuxt UI |
-| E2E | Playwright | Unit: Vitest |
+| Pruebas de extremo a extremo | Playwright | Flujos de usuario en el navegador |
 
-**Deploy frontend:** Vercel. Backend NestJS 11 + Fastify (monolito modular) y servicios FastAPI (IA) en Hetzner con Coolify. BD: PostgreSQL 17 + pgvector (TimescaleDB **retirado** por ADR-007).
+La [guía de despliegue](../backend/docs/deploy-safe-demo.md) describe la configuración de referencia. La elección de PostgreSQL y las alternativas de alojamiento evaluadas están en las [decisiones de arquitectura](../docs/decisiones.md).
 
 ---
 
@@ -93,15 +93,14 @@ La identidad visual **ya está decidida**: "paleta cálida bistró: terracota, c
 - Claims: `{ sub, tenant_id, roles: [owner|manager|staff] }`.
 - **`tenant_id` SIEMPRE sale del JWT** — nunca del path, query ni body. La BD tiene RLS FORCE como segunda capa, pero el frontend/BFF también filtra.
 - Roles → gating de UI: `owner` todo; `manager` sin escritura en settings; `staff` solo POS/KDS/inventario lectura.
-- Better-Auth (plugin organization) maneja orgs/invitaciones; CASL en backend.
+- Se evaluó Better-Auth para organizaciones e invitaciones. Hoy NestJS gestiona la autenticación y aplica los permisos con CASL. [Autenticación del backend](../backend/src/auth/)
 
 ---
 
 ## 6. Integración con la API
 
-- **REST + SSE** (GraphQL descartado). Prefijos de endpoints:
-  `/api/auth/`, `/api/tenants/`, `/api/recipes/`, `/api/inventory/`, `/api/sales/`, `/api/forecasts/`, `/api/nl-query/stream`, `/api/reports/`.
-- **Formato de respuesta** (schemas Zod compartidos en `packages/shared`):
+- El diseño optó por REST y contempló SSE para entregar resultados de forma incremental. Nitro expone las [rutas de la aplicación](server/api/) y adapta los contratos de NestJS.
+- **Formato de respuesta** definido en [los tipos del frontend](shared/types/api.ts). Los [contratos de la API](../backend/src/shared/) viven junto al backend.
 
 ```ts
 ApiResponse<T> {
@@ -112,9 +111,9 @@ ApiResponse<T> {
 }
 ```
 
-- **Chat analítico:** `EventSource` sobre `/api/nl-query/stream` — renderizado incremental: SQL generado → tabla de resultados → respuesta humanizada (Groq streaming).
-- **Carga de CSV (TumiSoft):** upload multipart → pre-signed URL R2 → worker BullMQ valida fila a fila → progreso por SSE → UI muestra barra + errores por fila.
-- **Forecast:** lectura de `/api/forecasts/` → chart ECharts con línea `yhat` y banda `yhat_lo`–`yhat_hi` (P10/P90).
+- El chat de la aplicación envía preguntas al BFF con `POST /api/chat/query` y muestra la respuesta, la tabla o el pronóstico que devuelve NestJS. El prototipo de streaming usa `/api/nl-query/stream` con respuestas guionadas. [Integración del chat](app/composables/use-chat.ts)
+- Para la importación de CSV se diseñó una carga a R2 con progreso por SSE. El controlador actual recibe el contenido del CSV en `content` y permite validarlo antes de importarlo mediante `dryRun`. [Importación de ventas](../backend/src/ingestion/sales-history.controller.ts)
+- El pronóstico incluye la estimación `yhat` y los límites `yhat_lo` y `yhat_hi`. El BFF adapta esos datos para la interfaz. [Adaptador de pronóstico](server/utils/forecasting-adapter.ts)
 
 ---
 
@@ -131,32 +130,34 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 
 ---
 
-## 8. Alcance: épicas y prioridad (Product Backlog: 102 HU / 427 SP)
+## 8. Alcance y prioridades iniciales
 
-| Épica | Nombre | Sprint | Prioridad | Carga frontend |
-|---|---|---|---|---|
-| E01 | Identity, Multi-Tenancy, Seguridad | S1 | MUST | Login, signup, invitaciones, settings |
-| E02 | Catálogo, Recetas y Menú | S1 | MUST | CRUD recetas + wizard, costeo visible |
-| E03 | POS, Salón y Cocina (KDS) | S2 | MUST | **Frontend-intensivo**: POS, mesas, KDS |
-| E04 | Tickets, Cobros y Pagos | S2 | MUST | Cobro, split bill, descuentos |
-| E05 | Inventario, Compras y Mermas | S3 | MUST | Stock, conteos, varianzas |
-| E06 | Costeo Dinámico y Márgenes | S3 | MUST | Vistas de margen por plato |
-| E07 | Reportes, Dashboards y KPIs | S4 | SHOULD | **Frontend-intensivo**: overview, charts |
-| E08 | Forecasting con IA | S4 | MUST | Vista forecast (ECharts) |
-| E09 | Chat Analítico Text-to-SQL | S5 | MUST | **Frontend-intensivo**: chat SSE |
-| E10 | Notificaciones y Alertas | S4 | SHOULD | Centro de notificaciones |
-| E11 | Migración desde ERPs Legacy | S1 | SHOULD | Upload CSV + progreso |
-| E12 | Plataforma, DevOps | S0 | MUST | Skeleton, CI |
+| Épica | Nombre | Prioridad | Carga frontend |
+|---|---|---|---|
+| E01 | Identity, Multi-Tenancy, Seguridad | MUST | Login, signup, invitaciones, settings |
+| E02 | Catálogo, Recetas y Menú | MUST | CRUD recetas + wizard, costeo visible |
+| E03 | POS, Salón y Cocina (KDS) | MUST | **Frontend-intensivo**: POS, mesas, KDS |
+| E04 | Tickets, Cobros y Pagos | MUST | Cobro, split bill, descuentos |
+| E05 | Inventario, Compras y Mermas | MUST | Stock, conteos, varianzas |
+| E06 | Costeo Dinámico y Márgenes | MUST | Vistas de margen por plato |
+| E07 | Reportes, Dashboards y KPIs | SHOULD | **Frontend-intensivo**: overview, charts |
+| E08 | Forecasting con IA | MUST | Pronóstico e intervalos de demanda |
+| E09 | Chat Analítico Text-to-SQL | MUST | Preguntas, resultados y pronósticos |
+| E10 | Notificaciones y Alertas | SHOULD | Centro de notificaciones |
+| E11 | Migración desde ERPs Legacy | SHOULD | Upload CSV + progreso |
+| E12 | Plataforma, DevOps | MUST | Skeleton, CI |
 
 **Funciones fuera del alcance inicial:** CRM, reservas de mesas, turnos de personal, PWA offline, multi-sucursal, delivery, app nativa, facturación SUNAT, multi-moneda.
 
 ---
 
-## 9. Requisitos UX y métricas de éxito
+## 9. Objetivos de experiencia de usuario
+
+Los umbrales orientan las pruebas de la interfaz con el personal del restaurante.
 
 | Requisito | Valor |
 |---|---|
-| Usabilidad | **SUS ≥ 70** en piloto con usuarios reales de Motif |
+| Usabilidad | **SUS ≥ 70** en pruebas con personal de restaurantes |
 | Latencia chat | **P95 < 2 s** (round-trip completo) |
 | Bundle | **< 100 KB gzip** (vigilar imports de ECharts: usar tree-shaking) |
 | Accesibilidad | **WCAG 2.1 AA** (verificar con axe devtools) |
@@ -166,10 +167,10 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 
 ---
 
-## 10. Convenciones de código y metodología
+## 10. Desarrollo y pruebas
 
-- **SDD — Spec-Driven Development (ADR-006):** spec primero en `/specs/eXX/HU-XX-YY-titulo.spec.md` → test rojo (Vitest) → implementación mínima → review. **No se mergea código sin spec.**
-- **Branches:** `feat/HU-XX-YY-titulo` · **Commits:** `spec(HU-XX-YY): descripción`.
+Para cambiar una pantalla, comprueba el flujo del rol afectado. Si cambia lo que la interfaz envía o recibe, comprueba el BFF y el contrato de NestJS. Las [historias de usuario](../backend/Product%20Backlog.md) aportan ejemplos cuando hay dudas sobre una regla.
+
 - **Naming TS:** camelCase variables/funciones, PascalCase tipos/componentes, **kebab-case archivos**. Código en inglés, docs en español.
 - **Prohibido:** `any`, `console.log` (usar logger), catch silencioso, magic strings/numbers, credenciales hardcodeadas, `tenant_id` desde path/body.
 - Zod como **única fuente de verdad de tipos** (inferir TS desde schemas compartidos).
@@ -177,6 +178,8 @@ Convención BD: snake_case, `tenant_id NOT NULL`, soft delete (`deleted_at`), mo
 ---
 
 ## 11. Historial de implementación (2026-06-10) y decisiones de implementación
+
+Las entradas siguientes recogen el estado del prototipo y las alternativas que se consideraban en cada fecha.
 
 **Skeleton Sprint 0 COMPLETADO (2026-06-10).** Lo construido:
 

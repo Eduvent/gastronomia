@@ -2,8 +2,8 @@ import { PrismaClient } from '@prisma/client';
 import { PrismaService } from './../src/platform/prisma/prisma.service';
 
 /**
- * Suite RLS de los 4 vectores (backend.md §4, riesgo R4). DEBE pasar antes de
- * cualquier feature de negocio. Requiere la DB local levantada (docker compose up).
+ * Suite RLS de los cuatro vectores de aislamiento (backend.md §4).
+ * Usa una base de pruebas dedicada. El fixture trunca tenants y usuarios.
  *
  * `admin` = conexión superuser (DATABASE_URL_ADMIN) que BYPASEA RLS → siembra
  * datos cross-tenant. `app` = PrismaService como gastronomia_app (DATABASE_URL),

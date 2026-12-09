@@ -1,7 +1,6 @@
 # Spec E11-SO — Smart Onboarding: Carga inteligente de documentos del restaurante
 
-**Estado:** `spec_ready`
-**Sprint:** S1 (HU-11-06/07/08)
+**Historias relacionadas:** HU-11-06, HU-11-07 y HU-11-08
 **Autor:** Backend Agent
 **Fecha:** 2026-07-01
 

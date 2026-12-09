@@ -6,7 +6,7 @@ La API gestiona la operación y la rentabilidad de cada restaurante. Este docume
 
 **GastronomIA** permite gestionar pedidos, costos y márgenes para varios restaurantes con datos aislados por negocio.
 
-El backend es el **núcleo de valor y de riesgo**: concentra el aislamiento multi-tenant (riesgo R4, el de mayor impacto del proyecto), el costeo dinámico, y orquesta los dos servicios de IA. Tres pilares funcionales que el backend debe servir:
+El backend aísla los datos de cada restaurante, calcula los costos y coordina las consultas al servicio de IA. Estas funciones responden a las [decisiones de producto y arquitectura](../docs/decisiones.md).
 
 1. **Forecasting de demanda** — servicio Python expone predicciones con bandas P10/P90 por SKU.
 2. **Chat analítico Text-to-SQL** — genera SQL seguro sobre el esquema multi-tenant y lo ejecuta con defense-in-depth.
@@ -63,12 +63,12 @@ Fuga cross-tenant = evento de mayor severidad del proyecto (prob. baja, impacto 
     USING (tenant_id = current_setting('app.tenant_id')::uuid)
     WITH CHECK (tenant_id = current_setting('app.tenant_id')::uuid);
   ```
-- NestJS ejecuta `SET LOCAL app.tenant_id = '<uuid>'` al inicio de **cada transacción HTTP**, derivado del claim del JWT.
+- Para operar con los datos de un restaurante, [PrismaService.runInTenant](src/platform/prisma/prisma.service.ts) fija `app.tenant_id` con alcance de transacción a partir del identificador autenticado.
 - Modo **FORCE** aplica el aislamiento incluso al owner del schema → elimina una clase entera de errores.
-- Generador de migraciones produce las policies a partir de un decorador `@TenantScoped` en los modelos.
+- Las políticas se versionan con el esquema en [las migraciones de Prisma](prisma/migrations/).
 
 **Capa 3 — Validación de aplicación + tests.**
-- Suite de pruebas RLS verifica 4 vectores: **cross-read, cross-write, bypass JWT, bypass schema owner** (carpeta `Pruebas-RLS/`).
+- La [suite de aislamiento](test/rls.e2e-spec.ts) verifica la lectura y escritura entre restaurantes, el acceso sin contexto autenticado y el acceso con el rol propietario de la tabla.
 - Autorización por rol con **CASL** (gating de acciones, no solo de UI).
 - Propagación incorrecta del `tenant_id` causa **403 en runtime** (preferible a fuga) → monitorear.
 
@@ -76,26 +76,24 @@ Fuga cross-tenant = evento de mayor severidad del proyecto (prob. baja, impacto 
 
 ---
 
-## 5. Bounded contexts (módulos NestJS) — alcance MVP (102 HU / 427 SP)
+## 5. Módulos y alcance inicial
 
-> **HU = `Product Backlog.md`** (fuente de verdad: IDs `HU-XX-YY` + criterios Gherkin).
-> Trazabilidad implementación↔HU en `specs/TRACEABILITY.md`. **Roles reconciliados a 3**
-> (`owner`/`manager`/`staff`; HU-01-04 actualizado). La suite RLS es **HU-12-06** (E12/S0).
+Las [historias de usuario](Product%20Backlog.md) recogen las reglas de cada módulo y sus prioridades iniciales. El [mapa de cobertura](specs/TRACEABILITY.md) enlaza las implementaciones y pruebas.
 
-| ID | Bounded Context / Módulo NestJS | Sprint | MoSCoW | Tablas propias (núcleo) |
-|---|---|---|---|---|
-| **E01** | `auth` + `tenants` — Identity, Multi-Tenancy, Seguridad | S1 | MUST | `tenants`, `users`, `organizations`, `invitations` |
-| **E02** | `catalog` + `bom` — Catálogo, Recetas y Menú | S1 | MUST | `ingredients`, `ingredient_price_history`, `recipes`, `recipe_items`, `units_of_measure` |
-| **E03** | `pos` — POS, Salón y Cocina (KDS) | S2 | MUST | `tables`, `orders`, `kds_tickets` |
-| **E04** | `billing` — Tickets, Cobros y Pagos | S2 | MUST | `sales`, `sale_items`, `payments`, `discounts` |
-| **E05** | `inventory` — Inventario, Compras y Mermas | S3 | MUST | `purchases`, `purchase_items`, `inventory_movements`, `inventory_counts`, `inventory_count_lines` |
-| **E06** | `costing` — Costeo Dinámico y Márgenes | S3 | MUST | (deriva de E02/E05; vistas de margen) |
-| **E07** | `reports` — Reportes, Dashboards y KPIs | S4 | SHOULD | `weekly_reports`, vistas materializadas |
-| **E08** | `forecasting-orchestrator` (NestJS) ↔ FastAPI | S4 | MUST | `forecasts` (yhat, yhat_lo, yhat_hi, target_date) |
-| **E09** | `chat-orchestrator` (NestJS) ↔ FastAPI | S5 | MUST | `chat_conversations`, `chat_messages`, schema docs (pgvector) |
-| **E10** | `notifications` — Notificaciones y Alertas | S4 | SHOULD | `notifications`, `alert_rules` |
-| **E11** | `ingestion` — Migración desde ERPs Legacy (TumiSoft) | S1 | SHOULD | `ingestions`, `ingestion_errors` |
-| **E12** | `platform` — Plataforma, DevOps, Observabilidad, `audit` | S0 | MUST | `audit_log` |
+| ID | Bounded Context / Módulo NestJS | MoSCoW | Tablas propias (núcleo) |
+|---|---|---|---|
+| **E01** | `auth` + `tenants` — Identity, Multi-Tenancy, Seguridad | MUST | `tenants`, `users`, `organizations`, `invitations` |
+| **E02** | `catalog` + `bom` — Catálogo, Recetas y Menú | MUST | `ingredients`, `ingredient_price_history`, `recipes`, `recipe_items`, `units_of_measure` |
+| **E03** | `pos` — POS, Salón y Cocina (KDS) | MUST | `tables`, `orders`, `kds_tickets` |
+| **E04** | `billing` — Tickets, Cobros y Pagos | MUST | `sales`, `sale_items`, `payments`, `discounts` |
+| **E05** | `inventory` — Inventario, Compras y Mermas | MUST | `purchases`, `purchase_items`, `inventory_movements`, `inventory_counts`, `inventory_count_lines` |
+| **E06** | `costing` — Costeo Dinámico y Márgenes | MUST | (deriva de E02/E05; vistas de margen) |
+| **E07** | `reports` — Reportes, Dashboards y KPIs | SHOULD | `weekly_reports`, vistas materializadas |
+| **E08** | `forecasting-orchestrator` (NestJS) ↔ FastAPI | MUST | `forecasts` (yhat, yhat_lo, yhat_hi, target_date) |
+| **E09** | `chat-orchestrator` (NestJS) ↔ FastAPI | MUST | `chat_conversations`, `chat_messages` (recuperación con pgvector prevista en el diseño) |
+| **E10** | `notifications` — Notificaciones y Alertas | SHOULD | `notifications`, `alert_rules` |
+| **E11** | `ingestion` — Migración desde ERPs Legacy (TumiSoft) | SHOULD | `ingestions`, `ingestion_errors` |
+| **E12** | `platform` — Plataforma, DevOps, Observabilidad, `audit` | MUST | `audit_log` |
 
 **Fuera del alcance inicial:** CRM, reservas de mesas, turnos de personal, marketing/cupones, billing del SaaS, delivery, app nativa, facturación SUNAT, multi-moneda, multi-sucursal, PWA offline.
 
@@ -121,11 +119,10 @@ El soporte de varias sucursales bajo un mismo restaurante requiere definir cómo
 
 ---
 
-## 7. Diseño de API (contrato con el frontend)
+## 7. Diseño de API y contrato con el frontend
 
-- **REST + SSE** (GraphQL descartado). Prefijos:
-  `/api/auth/`, `/api/tenants/`, `/api/recipes/`, `/api/inventory/`, `/api/sales/`, `/api/forecasts/`, `/api/nl-query/stream`, `/api/reports/`.
-- **Envelope de respuesta** (schema Zod compartido en `packages/shared`):
+- El diseño optó por REST y contempló SSE para entregar resultados incrementales. La aplicación accede a la API a través del BFF de Nitro.
+- NestJS define el [formato de respuesta](src/shared/api/api-response.ts) y el frontend mantiene su [tipo correspondiente](../frontend/shared/types/api.ts).
   ```ts
   ApiResponse<T> {
     success: boolean
@@ -134,10 +131,9 @@ El soporte de varias sucursales bajo un mismo restaurante requiere definir cómo
     meta?: { totalCount: number; page: number }
   }
   ```
-- **Chat analítico:** `/api/nl-query/stream` vía `EventSource` — renderizado incremental: SQL generado → tabla de resultados → respuesta humanizada (streaming).
-- **Carga CSV (TumiSoft):** upload multipart → pre-signed URL R2 → worker BullMQ valida fila a fila → progreso por SSE → errores por fila.
-- **Forecast:** `/api/forecasts/` devuelve `yhat` + banda `yhat_lo`–`yhat_hi` (P10/P90).
-- Contratos diseñados con el skill `api-contract-designer`; Zod como única fuente de verdad → el frontend infiere los mismos tipos.
+- El chat responde en `POST /api/chat/query`. La respuesta puede contener SQL, una tabla o un pronóstico. [Controlador del chat](src/chat/chat.controller.ts)
+- El histórico de ventas se carga en `POST /api/sales-history/import`. Para cartas y documentos de insumos, el restaurante revisa una vista previa antes de confirmar los datos. [Importación de ventas](src/ingestion/sales-history.controller.ts) · [Importación de documentos](src/ingestion/document-import.controller.ts)
+- Los puntos del pronóstico en `GET /api/forecasting/predictions` incluyen `yhat` y los límites `yhat_lo` y `yhat_hi`. [Controlador de pronósticos](src/forecasting/forecasting.controller.ts)
 
 ---
 
@@ -157,6 +153,8 @@ El chat recibe preguntas en español. NestJS coordina con FastAPI la generación
 
 Docker Compose levanta PostgreSQL, Redis, NestJS y FastAPI. Los nombres de variables disponibles están en [la plantilla local](.env.example). La [guía de despliegue](docs/deploy-safe-demo.md) describe la configuración de referencia y cómo comprobar la salud de los servicios.
 
+El diseño inicial eligió R2 para almacenar archivos de importación, Resend para correo transaccional, OpenTelemetry y Sentry para seguir fallos entre servicios y LangSmith para trazar llamadas a modelos de lenguaje. Estas elecciones explican qué necesidades motivaron cada integración. [Diseño de infraestructura y observabilidad](https://github.com/Eduvent/gastronomia/blob/c72708c82ba7e07250da8bca7890209384381523/backend.md#L205-L235)
+
 ## 10. Objetivos de calidad
 
 Estos valores son objetivos de diseño. Para evaluar una instalación hay que medirlos con su carga y su histórico.
@@ -168,22 +166,20 @@ Estos valores son objetivos de diseño. Para evaluar una instalación hay que me
 | Lectura serie histórica `/forecast/run` | **< 200 ms** para 12–24 meses/SKU | benchmark interno |
 | Forecasting | **sMAPE < 20%** semanal | DeepEval / harness propio |
 | Text-to-SQL | **precisión ≥ 85%** (golden 20) | golden dataset + ejecución |
-| Aislamiento | **0 fugas** en suite RLS (4 vectores) | tests Pruebas-RLS |
+| Aislamiento | **0 fugas** en suite RLS (4 vectores) | [Pruebas de aislamiento](test/rls.e2e-spec.ts) |
 | Jobs de mantenimiento | **0 fallos en silencio** en demo | sin jobs TimescaleDB (ADR-007) |
 
 - Los indicadores de precisión se contrastan con datos observados. El seguimiento operativo debe incluir errores de API y fallos de los trabajos en cola.
 
 ---
 
-## 11. Convenciones de código y metodología (ADR-006)
+## 11. Desarrollo y pruebas
 
-- **SDD — Spec-Driven Development:** spec primero en `/specs/eXX/HU-XX-YY-titulo.spec.md` → **test rojo** (Vitest/pytest) → implementación mínima → review. **No se mergea código sin spec.**
-- **Patrón Harness Engineering** (no es un CLI `harness run`): roles `leader` / `spec_author` / `implementer` / `reviewer`; notación **EARS** (R1, R2…); gate de aprobación humana en estado `spec_ready`; trazabilidad obligatoria **R\<n\> → test**; **una feature `in_progress` a la vez**.
-- **Branches:** `feat/HU-XX-YY-titulo` · **Commits:** `spec(HU-XX-YY): descripción`.
+Una corrección puede ir directamente con su prueba de regresión. Si cambia una regla de negocio, usa un ejemplo concreto para acordar el resultado esperado. Si cambia un contrato que consumen Nuxt o FastAPI, comprueba también el consumidor.
+
 - **Naming TS:** camelCase variables/funciones, PascalCase tipos/clases, **kebab-case archivos**. Código en inglés, docs en español.
 - **Prohibido:** `any`, `console.log` (usar logger estructurado), catch silencioso, magic strings/numbers, credenciales hardcodeadas, `tenant_id` desde path/query/body, imports cruzados entre módulos.
 - **Zod** como única fuente de verdad de tipos (TS infiere del schema; Pydantic espeja en Python).
-- **Metodología macro:** Scrum (6 sprints × 2 semanas) + CRISP-DM para los módulos IA.
 
 ---
 

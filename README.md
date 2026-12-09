@@ -8,6 +8,10 @@ GastronomIA conecta el salón, la cocina y la caja de un restaurante con su inve
 | [Backend](backend/README.md) | API de negocio, aislamiento por restaurante y acceso a PostgreSQL | NestJS · Prisma · Bun |
 | [Core AI](core-ai/README.md) | Pronóstico, consultas en lenguaje natural y extracción de documentos | FastAPI · Python 3.12 · uv |
 
+## Decisiones de producto
+
+Las [decisiones de diseño](docs/decisiones.md) explican por qué el costo por receta, el pronóstico y el chat trabajan juntos, qué implementa hoy cada componente y qué propuestas siguen pendientes.
+
 ## Desarrollo local
 
 Clona el repositorio y entra en su raíz.

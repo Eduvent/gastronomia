@@ -1,7 +1,7 @@
 # Trazabilidad Backlog ↔ Implementación — Backend GastronomIA
 
-> Mapea las HU de `Product Backlog.md` (fuente de verdad) con specs, PRs y tests.
-> Actualizado: 2026-06-15 (E11 — importación de histórico de ventas por CSV HU-11-03/04/05, módulo `ingestion`, tabla `sales_history` con RLS FORCE; PR #34. Wizard HU-11-01 = frontend; magic-upload R2/IA y SalesDailyAggregate/forecasting diferidos).
+> Este mapa relaciona las [historias de usuario](../Product%20Backlog.md) con su implementación y sus pruebas. Los números de PR anteriores al monorepo corresponden al repositorio de origen.
+> El registro de integración del 15 de junio de 2026 cubría la importación de ventas por CSV en E11 (HU-11-03/04/05, PR #34), con RLS en `sales_history`. El asistente HU-11-01 correspondía al frontend. Las notas posteriores documentan cómo evolucionaron la carga de documentos y el pronóstico.
 
 ## Decisiones de reconciliación
 

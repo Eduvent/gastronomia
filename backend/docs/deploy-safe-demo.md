@@ -1,6 +1,6 @@
 # Deploy the safe demo stack
 
-This checklist links the GastronomIA demo across Vercel frontend, Render backend, Render core-ai, and Supabase Postgres without exposing secret values. Use provider dashboards or interactive CLI prompts for real values; commits, logs, and SDD evidence should contain variable names and redacted placeholders only.
+The reference demo runs the frontend on Vercel, the backend and core-ai on Render, and PostgreSQL on Supabase. Enter secret values in provider dashboards or interactive CLI prompts. Use variable names and redacted placeholders in logs and commits.
 
 ## Quick path
 
@@ -8,7 +8,7 @@ This checklist links the GastronomIA demo across Vercel frontend, Render backend
 2. Configure provider environment names from the tables below without putting values on the command line.
 3. Dry-run or inspect provider state with read-only commands before any manual production deploy.
 4. Run `bun run deploy:check` from `backend/` with URLs supplied by secure local/provider environment.
-5. Save the redacted evidence template from this document with every failed check and dependency name.
+5. If a check fails, record the affected dependency and its redacted error before retrying.
 
 ## Provider checklist
 
@@ -45,7 +45,7 @@ vercel deploy --prod
 render services --output json
 render keyvalues list --output json
 
-# Render deploy mutation pattern; use only after human approval, not from SDD apply
+# For a manual production deploy, confirm approval for the target service and branch
 render deploys create <service-id>
 
 # Secret-safe smoke verification; provide URLs from secure local/provider environment

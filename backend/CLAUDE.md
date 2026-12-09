@@ -14,9 +14,9 @@ Guidance for working in this repo. The authoritative architecture context is **`
 | Framework | **NestJS 11 + Fastify** (`@nestjs/platform-fastify`) |
 | Language | **TypeScript strict** (`strict: true`) — **`any` is forbidden** (`no-explicit-any: error`) |
 | ORM | **Prisma 6** (`prisma-client-js` generator, `env("DATABASE_URL")`) |
-| DB | PostgreSQL 17 (Neon), pgvector for RAG |
+| DB | PostgreSQL 17 with row-level security. Local Compose includes pgvector. |
 | Tests | **Vitest + Supertest** (SWC transforms decorators) |
-| Cache/queues | Upstash Redis + BullMQ (`ioredis` present) |
+| Cache/queues | Redis + BullMQ (`ioredis`) |
 
 > Historical note: the initial scaffold shipped Express + Jest + Prisma 7; it was reconciled to Fastify + Vitest + Prisma 6 to match the current stack. Keep new code on this stack.
 
@@ -53,18 +53,17 @@ Cross-tenant leakage is the highest-severity failure in the project. Defense-in-
 
 1. **`tenant_id` ALWAYS comes from the JWT claim** — never from path, query, or body.
 2. **RLS FORCE** on every business table; NestJS runs `SET LOCAL app.tenant_id = '<uuid>'` at the start of each HTTP transaction.
-3. Every business table has `tenant_id UUID NOT NULL`; soft-delete via `deleted_at`. A dedicated RLS test suite must cover 4 vectors (cross-read, cross-write, JWT bypass, schema-owner bypass) **before** any business feature.
+3. Business data is scoped by `tenant_id`. When changing permissions, migrations or tenant-scoped access, exercise the [RLS suite](test/rls.e2e-spec.ts) against a dedicated test database. It covers cross-tenant reads and writes, missing tenant context, and access as the schema owner.
 
 Authorization is fine-grained with **CASL** (gate actions, not just UI). Roles: `owner`, `manager`, `staff`.
 
 ## Conventions (`backend.md` §6, §11)
 
-- **SDD (Spec-Driven Development)**: spec first → red test → minimal impl → review. No merge without a spec.
-- Branches `feat/HU-XX-YY-titulo`; commits `spec(HU-XX-YY): ...` for spec work (`chore:` / `docs:` / `build:` for setup).
+- A bug fix can go straight into code with a regression test. Use existing acceptance examples when they describe the behavior being changed.
 - Naming: camelCase vars/functions, PascalCase types/classes, **kebab-case filenames**.
 - **Forbidden**: `any`, `console.log` (use a structured logger), silent catch, magic strings/numbers, hardcoded credentials, `tenant_id` from path/query/body, cross-module imports.
 - DB naming `snake_case`; money is **PEN only**; timezone **America/Lima**.
 
 ## Starting a change
 
-Use the [product backlog](Product%20Backlog.md) and the [coverage map](specs/TRACEABILITY.md) to find the relevant specification, module and tests. For local setup, follow the [development guide](README.md#desarrollo-local).
+For business rules, the [product backlog](Product%20Backlog.md) and [coverage map](specs/TRACEABILITY.md) link existing examples and tests. The [design decisions](../docs/decisiones.md) explain the tradeoffs behind them. For local setup, follow the [development guide](README.md#desarrollo-local).
